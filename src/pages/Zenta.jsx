@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 
 // keep in step with the latest release on github.com/Hasitha-Lakmal/zenta-releases
-const ZENTA_VERSION = '1.0.5';
+const ZENTA_VERSION = '1.0.6';
 const DOWNLOAD_URL = `https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v${ZENTA_VERSION}/Zenta_${ZENTA_VERSION}_x64-setup.exe`;
 const GUIDE_URL = assetUrl('zenta/zenta-guide.pdf');
 
@@ -45,7 +45,7 @@ const features = [
   {
     icon: <Users size={24} />,
     title: 'Suppliers and customers',
-    desc: 'Bill-wise payments and receipts, payment vouchers, advances, returns with debit and credit notes, statements and aging.',
+    desc: 'Bill-wise payments and receipts, early-payment discounts, payment vouchers, advances, returns with debit and credit notes, bill history, statements and aging.',
   },
   {
     icon: <FileText size={24} />,
@@ -59,8 +59,8 @@ const features = [
   },
   {
     icon: <BriefcaseBusiness size={24} />,
-    title: 'HR and payroll',
-    desc: 'Monthly payroll with EPF and ETF, no-pay, OT and allowances, payslips on A4 or thermal, staff loans, savings and leave.',
+    title: 'HR, attendance and payroll',
+    desc: 'Attendance by PIN, phone or finger machine with breaks and overtime, leave planner, monthly payroll with EPF and ETF, payslips, staff loans and savings.',
   },
   {
     icon: <Landmark size={24} />,
@@ -113,7 +113,7 @@ export default function Zenta() {
       <SEO
         title="Zenta Accounts – Account Control System for Shops"
         description="Zenta by Swag Solutions: cash, bank, cheques, suppliers, customers, invoices, true profit, HR and payroll with EPF/ETF, loans, fixed assets and several outlets in one Windows app. 14-day free trial."
-        keywords="zenta accounts, accounting software sri lanka, payroll software sri lanka, epf etf payroll, shop accounts system, cheque management software, supplier payment voucher, small business accounting sri lanka"
+        keywords="zenta accounts, accounting software sri lanka, payroll software sri lanka, epf etf payroll, attendance system sri lanka, shop accounts system, cheque management software, supplier payment voucher, small business accounting sri lanka"
       />
       <SchemaMarkup schema={zentaSchema} />
 
