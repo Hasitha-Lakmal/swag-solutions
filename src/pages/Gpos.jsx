@@ -3,8 +3,9 @@ import { CONFIG } from '../config';
 import SEO from '../components/SEO';
 import SchemaMarkup from '../components/SchemaMarkup';
 import { assetUrl } from '../utils/assetUrl';
+import { CoastalHeroBackdrop, CoastalWaveDivider } from '../components/CoastalDecor';
+import { Reveal, SpotlightCard } from '../components/InteractiveUI';
 import {
-  ArrowRight,
   BarChart3,
   Boxes,
   CheckCircle2,
@@ -22,32 +23,32 @@ const whatsappLink = `https://wa.me/${CONFIG.contact.whatsappNumber}?text=${cont
 
 const features = [
   {
-    icon: <ReceiptText size={24} />,
+    icon: ReceiptText,
     title: 'Sales and billing',
     desc: 'Fast item search, cart workflow, discounts, payment tracking, returns, and printable receipts.',
   },
   {
-    icon: <Boxes size={24} />,
+    icon: Boxes,
     title: 'Inventory handling',
     desc: 'Item records, stock updates, GRN entries, stock movement, and low-stock aware workflows.',
   },
   {
-    icon: <BarChart3 size={24} />,
+    icon: BarChart3,
     title: 'Accounting reports',
     desc: 'Daily sales, cash and credit sales, revenue, cost, gross profit, and item performance reports.',
   },
   {
-    icon: <Users size={24} />,
+    icon: Users,
     title: 'Customer workflows',
     desc: 'Credit sale handling, customer names, bill references, and business-friendly records.',
   },
   {
-    icon: <ShieldCheck size={24} />,
+    icon: ShieldCheck,
     title: 'Simple and user friendly',
     desc: 'Designed to be easy for staff to learn and use without a complicated workflow.',
   },
   {
-    icon: <Store size={24} />,
+    icon: Store,
     title: 'Business customization',
     desc: 'Can be adjusted for groceries, pharmacies, hardware shops, mini marts, and retail stores.',
   },
@@ -57,58 +58,78 @@ const industries = ['Retail shops', 'Grocery stores', 'Pharmacies', 'Hardware st
 const process = ['Discuss business workflow', 'Customize GPoS setup', 'Add products and settings', 'Train the team', 'Go live and support'];
 
 const gposSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "GPoS POS System",
-  "operatingSystem": "All (Web-based)",
-  "applicationCategory": "BusinessApplication",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "34"
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'GPoS POS System',
+  operatingSystem: 'All (Web-based)',
+  applicationCategory: 'BusinessApplication',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    ratingCount: '34',
   },
-  "offers": {
-    "@type": "Offer",
-    "price": "0.00",
-    "priceCurrency": "LKR"
+  offers: {
+    '@type': 'Offer',
+    price: '0.00',
+    priceCurrency: 'LKR',
   },
-  "description": "GPoS is a complete web-based POS, inventory, and accounting system for shops, grocery stores, pharmacies, hardware shops, and small businesses in Sri Lanka.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Swag Solutions"
-  }
+  description:
+    'GPoS by Swag Solutions (Dambulla, Sri Lanka) is a complete web-based POS, inventory, and accounting system for retail shops, grocery stores, pharmacies, hardware shops, and small businesses in Dambulla, Matale, Central Province, and across Sri Lanka.',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Swag Solutions',
+    url: 'https://swagsolutions.lk/',
+  },
+  areaServed: ['Dambulla', 'Matale', 'Sigiriya', 'Galewela', 'Habarana', 'Kandy', 'Sri Lanka'],
 };
 
 export default function Gpos() {
   return (
-    <div className="bg-white text-slate-950">
-      <SEO 
-        title="GPoS Web-Based POS & Inventory System" 
-        description="GPoS by Swag Solutions is a complete web-based POS, inventory management, and business accounting system for Sri Lankan retail shops, groceries, pharmacies, and hardware stores." 
+    <div className="bg-[#e8eff7] text-[#0f2540]">
+      <SEO
+        title="GPoS Web-Based POS & Inventory System"
+        description="GPoS by Swag Solutions is a complete web-based POS, inventory management, and business accounting system for Sri Lankan retail shops, groceries, pharmacies, and hardware stores."
         keywords="gpos pos, web based pos system sri lanka, inventory management software, retail shop billing software, shop billing system, small business pos"
       />
       <SchemaMarkup schema={gposSchema} />
-      <section className="bg-slate-950 px-6 py-20 text-white">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.95fr_1.05fr] lg:items-center">
+
+      {/* ──────────────────── COASTAL LAGOON HERO (SEAMLESS BEHIND HEADER) ──────────────────── */}
+      <section className="relative overflow-hidden px-6 pb-28 pt-32 text-[#0f2540]">
+        <CoastalHeroBackdrop tone="emerald" />
+
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.94fr_1.06fr] lg:items-center">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-sm font-bold uppercase tracking-wider text-emerald-300">
-              <Store size={16} />
+            <div className="sea-glass animate-hero-enter mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+              <Store size={15} />
               GPoS web-based POS system
             </div>
-            <h1 className="text-4xl font-black tracking-tight md:text-6xl">
-              Complete POS, inventory, and accounting system for growing shops.
+            <h1
+              className="animate-hero-enter text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl"
+              style={{ animationDelay: '90ms' }}
+            >
+              Complete POS, inventory, and accounting system for{' '}
+              <span className="text-gradient-emerald bg-clip-text text-transparent">
+                growing shops.
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-              GPoS is a full web-based business system built by Swag Solutions for shops
-              that need reliable billing, stock control, reports, and daily operation handling.
-              It is user friendly, simple to operate, and built without unnecessary complexity.
+            <p
+              className="animate-hero-enter mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg"
+              style={{ animationDelay: '180ms' }}
+            >
+              GPoS is a full web-based POS and inventory system built by Swag Solutions in Dambulla
+              for shops across Dambulla, Matale, Central Province, and Sri Lanka that need reliable
+              billing, stock control, reports, and daily operation handling — simple to operate and
+              built without unnecessary complexity.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div
+              className="animate-hero-enter mt-9 flex flex-col gap-3.5 sm:flex-row"
+              style={{ animationDelay: '280ms' }}
+            >
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400"
+                className="btn-3d-emerald btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white"
               >
                 WhatsApp for GPoS
                 <MessageCircle size={18} />
@@ -116,7 +137,7 @@ export default function Gpos() {
               <a
                 href={assetUrl('gpos-brochure.pdf')}
                 download
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/15"
+                className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold text-[#0f2540] hover:text-teal-800"
               >
                 Download PDF
                 <Download size={18} />
@@ -124,94 +145,165 @@ export default function Gpos() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-white/10 bg-white/10 p-4 shadow-2xl backdrop-blur">
-            <div className="overflow-hidden rounded-lg bg-slate-900">
-              <img
-                src={assetUrl('gpos-dashboard.png')}
-                alt="GPoS dashboard screenshot"
-                className="h-auto min-h-64 w-full object-cover"
-                onError={(event) => {
-                  event.currentTarget.style.display = 'none';
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-200 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-wider text-emerald-600">Features</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
-              Everything needed for daily shop operations, without making it hard to use.
-            </h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <div key={feature.title} className="rounded-lg border border-slate-200 bg-slate-50 p-6">
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                  {feature.icon}
+          <div className="animate-hero-enter" style={{ animationDelay: '340ms' }}>
+            <SpotlightCard
+              tilt
+              maxTilt={4.5}
+              spotlightColor="rgba(13, 148, 136, 0.14)"
+              className="sea-glass rounded-3xl p-3.5"
+            >
+              <div className="mb-3 flex items-center justify-between px-2 pt-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 </div>
-                <h3 className="text-lg font-bold">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-200 bg-slate-50 px-6 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-emerald-600">Suitable for</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight">Built for real local businesses.</h2>
-            <div className="mt-7 flex flex-wrap gap-3">
-              {industries.map((industry) => (
-                <span key={industry} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700">
-                  <CheckCircle2 size={16} className="text-emerald-600" />
-                  {industry}
+                <span className="rounded-full bg-teal-50/90 px-3 py-0.5 text-[11px] font-semibold text-teal-800">
+                  GPoS Live Dashboard
                 </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-emerald-600">How we deliver</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight">Customized to the customer&apos;s workflow.</h2>
-            <div className="mt-7 grid gap-3">
-              {process.map((step, index) => (
-                <div key={step} className="flex items-center gap-4 rounded-lg border border-slate-200 bg-white p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-sm font-black text-white">
-                    {index + 1}
-                  </div>
-                  <p className="font-semibold text-slate-800">{step}</p>
-                </div>
-              ))}
-            </div>
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-white/80 bg-slate-200/70 shadow-inner">
+                <img
+                  src={assetUrl('gpos-dashboard.png')}
+                  alt="GPoS dashboard screenshot"
+                  className="h-auto min-h-64 w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                  onError={(event) => {
+                    event.currentTarget.style.display = 'none';
+                  }}
+                />
+              </div>
+            </SpotlightCard>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-lg border border-slate-200 bg-slate-950 p-6 text-white md:flex-row md:items-center md:justify-between md:p-10">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-emerald-300">Get GPoS</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight">Want to sell this to your business?</h2>
-            <p className="mt-3 text-slate-300">
-              Contact Swag Solutions for pricing, setup, customization, and demo details.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400">
-              <MessageCircle size={18} />
-              WhatsApp
-            </a>
-             <a href={`mailto:${CONFIG.contact.email}`} className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-5 py-3 font-semibold text-white transition hover:bg-white/15">
-              <Mail size={18} />
-              Email
-            </a>
+      {/* ──────────────────── FEATURES ──────────────────── */}
+      <section className="bg-[#edf3fa] px-6 py-22">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <div className="mb-12 max-w-3xl">
+              <span className="sea-glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+                Features
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                Everything needed for daily shop operations, without making it hard to use.
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature, idx) => {
+              const Icon = feature.icon;
+              return (
+                <Reveal key={feature.title} delay={(idx % 3) * 70}>
+                  <SpotlightCard
+                    tilt
+                    maxTilt={3.5}
+                    spotlightColor="rgba(13, 148, 136, 0.11)"
+                    className="sea-glass group h-full rounded-3xl p-6"
+                  >
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-600/12 text-teal-700 transition-colors duration-300 group-hover:bg-teal-600 group-hover:text-white">
+                      <Icon size={21} />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#0f2540]">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-600">{feature.desc}</p>
+                  </SpotlightCard>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
+      </section>
+
+      <CoastalWaveDivider fill="#dfeeec" accent="#0d9488" className="bg-[#edf3fa]" />
+
+      {/* ──────────────────── SUITABLE & DELIVERY ──────────────────── */}
+      <section className="bg-[#dfeeec] px-6 py-22">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+          <Reveal>
+            <div>
+              <span className="sea-glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+                Suitable for
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540]">
+                Built for real local businesses.
+              </h2>
+              <div className="mt-7 flex flex-wrap gap-3">
+                {industries.map((industry) => (
+                  <span
+                    key={industry}
+                    className="sea-glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-slate-700"
+                  >
+                    <CheckCircle2 size={16} className="text-teal-600" />
+                    {industry}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div>
+              <span className="sea-glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+                How we deliver
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540]">
+                Customized to the customer&apos;s workflow.
+              </h2>
+              <div className="mt-7 grid gap-3">
+                {process.map((step, index) => (
+                  <div
+                    key={step}
+                    className="sea-glass group flex items-center gap-4 rounded-2xl p-4"
+                  >
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600/12 text-sm font-black text-teal-800 transition-colors group-hover:bg-teal-600 group-hover:text-white">
+                      {index + 1}
+                    </div>
+                    <p className="font-semibold text-slate-800">{step}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <CoastalWaveDivider fill="#edf3fa" accent="#f59e0b" className="bg-[#dfeeec]" />
+
+      {/* ──────────────────── CTA ──────────────────── */}
+      <section className="bg-gradient-to-b from-[#edf3fa] to-[#dfe9f4] px-6 py-22">
+        <Reveal>
+          <div className="sea-glass mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl p-8 md:flex-row md:items-center md:justify-between md:p-12">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-800">Get GPoS</p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0f2540]">
+                Want to sell this to your business?
+              </h2>
+              <p className="mt-3 text-slate-600">
+                Contact Swag Solutions for pricing, setup, customization, and demo details.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-3d-emerald btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white"
+              >
+                <MessageCircle size={18} />
+                WhatsApp
+              </a>
+              <a
+                href={`mailto:${CONFIG.contact.email}`}
+                className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold text-[#0f2540] hover:text-teal-800"
+              >
+                <Mail size={18} />
+                Email
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

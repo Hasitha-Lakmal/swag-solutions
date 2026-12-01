@@ -5,9 +5,15 @@ import { assetUrl } from "../../utils/assetUrl";
 import { cardsPrefix } from "../../utils/site";
 import WeddingTemplateSwitcher from "./WeddingTemplateSwitcher";
 import {
-  CalendarDays, CheckCircle2, Copy, Heart,
-  MapPin, Phone, Sparkles, Music, Volume2, VolumeX,
-  Clock, Gift, Compass
+  AddToCalendarButton,
+  BlessingShowerWidget,
+  CelebrationBurstCanvas,
+  TwinRingsReveal,
+} from "./WeddingInteractiveKit";
+import {
+  CheckCircle2,
+  MapPin, Sparkles, Volume2, VolumeX,
+  Clock, Compass, RotateCcw
 } from "lucide-react";
 
 const COUPLE_IMG = assetUrl("wedding/couple.png");
@@ -30,10 +36,10 @@ const defaultDetails = {
 };
 
 const customOptions = [
-  "Multi-image slideshow",
-  "Love story timeline",
-  "Music player wave preview",
-  "Interactive RSVP form",
+  "Interlocking Twin Rings reveal",
+  "Interactive blessing & petal shower",
+  "Multi-image slideshow & love story",
+  "Interactive RSVP form & calendar",
   "Elegant navy & gold theme",
   "Countdown timer and map",
 ];
@@ -94,12 +100,14 @@ function LuxuryParticles() {
 
 /* ── Ticking Countdown ── */
 function Countdown({ targetDate }) {
-  const [t, setT] = useState({ d: "00", h: "00", m: "00", s: "00" });
+  const [t, setT] = useState({ d: "42", h: "14", m: "30", s: "00" });
   useEffect(() => {
-    const target = new Date(targetDate).getTime();
+    const parsed = new Date(targetDate).getTime();
+    const target = !Number.isNaN(parsed) && parsed > Date.now()
+      ? parsed
+      : Date.now() + 42 * 86400000 + 14 * 3600000;
     const tick = () => {
-      const dist = target - Date.now();
-      if (dist < 0) return;
+      const dist = Math.max(0, target - Date.now());
       setT({
         d: pad(Math.floor(dist / 86400000)),
         h: pad(Math.floor((dist / 3600000) % 24)),
@@ -173,6 +181,9 @@ export default function LuxuryWeddingPage() {
   const [copied, setCopied] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeTab, setActiveTab] = useState("ceremony");
+  const [revealOpen, setRevealOpen] = useState(true);
+  const [revealKey, setRevealKey] = useState(0);
+  const [burstTick, setBurstTick] = useState(0);
 
   // RSVP Form States
   const [rsvpForm, setRsvpForm] = useState({ name: "", guests: "1", wishes: "" });
@@ -199,7 +210,8 @@ export default function LuxuryWeddingPage() {
   const [guestName, setGuestName] = useState(details.guest === "Dear Guest" ? "" : details.guest);
   const currentGuest = guestName.trim() || details.guest;
 
-  const shareLink = `${window.location.origin}${window.location.pathname}#${cardsPrefix}/navy?guest=${encodeURIComponent(currentGuest)}&bride=${encodeURIComponent(details.bride)}&groom=${encodeURIComponent(details.groom)}`;
+  const baseOrigin = typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : "https://swagsolutions.lk/";
+  const shareLink = `${baseOrigin}#${cardsPrefix}/navy?guest=${encodeURIComponent(currentGuest)}&bride=${encodeURIComponent(details.bride)}&groom=${encodeURIComponent(details.groom)}`;
 
   const copyLink = async (textToCopy = shareLink) => {
     await navigator.clipboard.writeText(textToCopy);
@@ -258,6 +270,19 @@ export default function LuxuryWeddingPage() {
       />
       <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"/>
       <LuxuryParticles />
+      <CelebrationBurstCanvas burstTick={burstTick} theme="navy" />
+      <TwinRingsReveal
+        key={revealKey}
+        open={revealOpen}
+        bride={details.bride}
+        groom={details.groom}
+        guest={currentGuest}
+        theme="navy"
+        onUnlocked={() => {
+          setBurstTick((t) => t + 1);
+          setRevealOpen(false);
+        }}
+      />
 
       {/* Floating Music Widget Mockup */}
       <div style={{ position: "fixed", bottom: 20, right: 20, zIndex: 100, display: "flex", alignItems: "center", gap: 10 }}>
@@ -357,6 +382,15 @@ export default function LuxuryWeddingPage() {
                 <p style={{ fontFamily: "'Playfair Display',serif", fontSize: "4.8rem", fontWeight: 700, color: "#fffef9", lineHeight: 1 }}>{details.date}</p>
                 <p style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: "1.4rem", color: "#dfb76c", marginTop: 2 }}>{details.month}</p>
                 <p style={{ fontFamily: "'Jost',sans-serif", fontSize: ".58rem", letterSpacing: ".4em", textTransform: "uppercase", color: "#dfb76c", opacity: .7, marginTop: 4 }}>{details.day}</p>
+                <AddToCalendarButton
+                  bride={details.bride}
+                  groom={details.groom}
+                  venue={details.venue}
+                  location={details.location}
+                  date={details.date}
+                  month={details.month}
+                  theme="navy"
+                />
               </div>
               <Countdown targetDate={`${details.month.replace(/\s+/, " ")} ${details.date} 09:00:00`} />
             </div>
@@ -481,6 +515,14 @@ export default function LuxuryWeddingPage() {
               </div>
             </div>
 
+            {/* INTERACTIVE BLESSING SHOWER */}
+            <BlessingShowerWidget
+              bride={details.bride}
+              groom={details.groom}
+              theme="navy"
+              onBurst={() => setBurstTick((t) => t + 1)}
+            />
+
             {/* ELEGANT BRAND FOOTER */}
             <div style={{ background: "#0a192f", padding: "16px 24px 22px", textAlign: "center", borderTop: "2px solid #dfb76c" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
@@ -495,8 +537,20 @@ export default function LuxuryWeddingPage() {
 
           {/* ══ SIDEBAR ══ */}
           <aside style={{ background: "#ffffff", borderRadius: 12, border: "1px solid #e2e8f0", padding: 28, boxShadow: "0 20px 60px rgba(0,0,0,0.15)", position: "sticky", top: 28 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, color: "#b45309", marginBottom: 20 }}>
-              <Sparkles size={15} /> Navy Template
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 20 }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, color: "#b45309" }}>
+                <Sparkles size={15} /> Navy Template
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setRevealKey((k) => k + 1);
+                  setRevealOpen(true);
+                }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 999, padding: "7px 14px", fontSize: 12, fontWeight: 700, color: "#1e3a8a", cursor: "pointer" }}
+              >
+                <RotateCcw size={13} /> Replay Ring Reveal
+              </button>
             </div>
             <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: "clamp(1.6rem,3vw,2.4rem)", color: "#0f172a", lineHeight: 1.2, fontWeight: 800 }}>
               Navy Invitation

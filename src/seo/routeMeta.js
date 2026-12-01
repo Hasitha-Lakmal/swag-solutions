@@ -8,30 +8,30 @@ export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const routeMeta = {
   '/': {
-    title: 'Swag Solutions | Websites, GPoS POS & Custom Software in Sri Lanka',
+    title: 'Swag Solutions | Software Company, POS Systems & Web Design in Dambulla, Sri Lanka',
     description:
-      'Swag Solutions builds websites, custom business software, the GPoS web-based POS system, Zenta accounts software, digital wedding invitations and free business tools for Sri Lankan shops and SMEs.',
+      'Swag Solutions is a software company in Dambulla, Sri Lanka building GPoS POS systems, Zenta accounting & payroll software, business websites, custom software, digital wedding invitations and free browser tools for shops across Dambulla, Matale, Central Province and Sri Lanka.',
     priority: '1.0',
     changefreq: 'weekly',
   },
   '/gpos': {
-    title: 'GPoS – Web-Based POS & Inventory System for Sri Lankan Shops | Swag Solutions',
+    title: 'GPoS – POS Systems in Dambulla & Sri Lanka | Retail Billing & Inventory | Swag Solutions',
     description:
-      'GPoS is a complete web-based POS, inventory and business reporting system for Sri Lankan retail shops, groceries, pharmacies and hardware stores. Billing, GRN, stock, credit sales and profit reports.',
+      'Looking for reliable POS systems in Dambulla or Sri Lanka? GPoS by Swag Solutions is a complete web-based POS, billing, GRN, inventory and profit reporting system for shops, groceries, pharmacies and hardware stores.',
     priority: '0.9',
     changefreq: 'monthly',
   },
   '/zenta': {
-    title: 'Zenta Accounts – Accounting & Payroll Software for Sri Lankan Shops | Swag Solutions',
+    title: 'Zenta Accounts – Accounting & Payroll Software in Dambulla, Sri Lanka | Swag Solutions',
     description:
-      'Zenta Accounts: cash, bank, cheques, suppliers, customers, invoices, true profit, HR and payroll with EPF/ETF, loans and fixed assets in one Windows app. 14-day free trial.',
+      'Zenta Accounts by Swag Solutions (Dambulla, Sri Lanka): Windows accounting and EPF/ETF payroll software for shops. Manage cash, bank, cheques, suppliers, customers, invoices and true profit with a 14-day free trial.',
     priority: '0.9',
     changefreq: 'monthly',
   },
   '/wedding': {
-    title: 'Digital Wedding Invitation Websites Sri Lanka | Swag Solutions',
+    title: 'Custom Digital Wedding Invitation Websites in Dambulla & Sri Lanka | Swag Solutions',
     description:
-      'Custom digital wedding invitation webpages for Sri Lankan couples. Choose a Classic botanical or Navy & Gold template with countdown, venue map, RSVP and one shareable link.',
+      'Custom digital wedding invitation webpages by Swag Solutions in Dambulla, Sri Lanka. Couple video animation, Interlocking Twin Rings reveal, live countdown, venue map and personalized guest links.',
     priority: '0.8',
     changefreq: 'monthly',
   },

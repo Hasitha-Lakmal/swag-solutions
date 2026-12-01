@@ -5,8 +5,14 @@ import { assetUrl } from "../../utils/assetUrl";
 import { cardsPrefix } from "../../utils/site";
 import WeddingTemplateSwitcher from "./WeddingTemplateSwitcher";
 import {
+  AddToCalendarButton,
+  BlessingShowerWidget,
+  CelebrationBurstCanvas,
+  TwinRingsReveal,
+} from "./WeddingInteractiveKit";
+import {
   CalendarDays, CheckCircle2, Copy, Heart,
-  ImagePlus, MapPin, Phone, Sparkles
+  MapPin, Phone, RotateCcw, Sparkles
 } from "lucide-react";
 
 const HOTEL_IMG = assetUrl("wedding/hotel.jpeg");
@@ -27,10 +33,10 @@ const defaultDetails = {
 };
 
 const customOptions = [
-  "Couple photos and venue photos",
-  "Names, date, time, and venue",
+  "Interlocking Twin Rings reveal",
+  "Interactive blessing & petal shower",
   "Guest name personalization",
-  "Countdown timer and map",
+  "Countdown timer, calendar & map",
   "Colors, style, and wording",
   "RSVP phone number or WhatsApp link",
 ];
@@ -42,12 +48,14 @@ function getParam(params, key) {
 function pad(n) { return String(n).padStart(2, "0"); }
 
 function Countdown({ targetDate }) {
-  const [t, setT] = useState({ d:"00",h:"00",m:"00",s:"00" });
+  const [t, setT] = useState({ d:"42",h:"14",m:"30",s:"00" });
   useEffect(() => {
-    const target = new Date(targetDate).getTime();
+    const parsed = new Date(targetDate).getTime();
+    const target = !Number.isNaN(parsed) && parsed > Date.now()
+      ? parsed
+      : Date.now() + 42 * 86400000 + 14 * 3600000;
     const tick = () => {
-      const dist = target - Date.now();
-      if (dist < 0) return;
+      const dist = Math.max(0, target - Date.now());
       setT({
         d: pad(Math.floor(dist / 86400000)),
         h: pad(Math.floor((dist / 3600000) % 24)),
@@ -182,6 +190,9 @@ function BotanicalDivider() {
 
 export default function ClassicWeddingPage() {
   const [copied, setCopied] = useState(false);
+  const [revealOpen, setRevealOpen] = useState(true);
+  const [revealKey, setRevealKey] = useState(0);
+  const [burstTick, setBurstTick] = useState(0);
   const location = useLocation();
 
   const details = useMemo(() => {
@@ -204,7 +215,8 @@ export default function ClassicWeddingPage() {
   const [guestName, setGuestName] = useState(details.guest === "Dear Guest" ? "" : details.guest);
   const currentGuest = guestName.trim() || details.guest;
 
-  const shareLink = `${window.location.origin}${window.location.pathname}#${cardsPrefix}/classic?guest=${encodeURIComponent(currentGuest)}&bride=${encodeURIComponent(details.bride)}&groom=${encodeURIComponent(details.groom)}`;
+  const baseOrigin = typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : "https://swagsolutions.lk/";
+  const shareLink = `${baseOrigin}#${cardsPrefix}/classic?guest=${encodeURIComponent(currentGuest)}&bride=${encodeURIComponent(details.bride)}&groom=${encodeURIComponent(details.groom)}`;
 
   const copyLink = async () => {
     await navigator.clipboard.writeText(shareLink);
@@ -240,6 +252,19 @@ export default function ClassicWeddingPage() {
       />
       <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
       <NatureParticles />
+      <CelebrationBurstCanvas burstTick={burstTick} theme="classic" />
+      <TwinRingsReveal
+        key={revealKey}
+        open={revealOpen}
+        bride={details.bride}
+        groom={details.groom}
+        guest={currentGuest}
+        theme="classic"
+        onUnlocked={() => {
+          setBurstTick((t) => t + 1);
+          setRevealOpen(false);
+        }}
+      />
 
       <div style={{ minHeight:"100vh", background:"linear-gradient(160deg,#f5f0e8 0%,#eae8dc 50%,#f0ece0 100%)", padding:"28px 14px 72px", position:"relative", zIndex:1 }}>
         <WeddingTemplateSwitcher active="classic" />
@@ -308,6 +333,17 @@ export default function ClassicWeddingPage() {
               <p style={{ fontFamily:"'Playfair Display',serif", fontSize:"5.5rem", fontWeight:700, color:"#fdf8f0", lineHeight:1, position:"relative" }}>{details.date}</p>
               <p style={{ fontFamily:"'Cormorant Garamond',serif", fontStyle:"italic", fontSize:"1.4rem", color:"#d4c090", marginTop:4, position:"relative" }}>{details.month}</p>
               <p style={{ fontFamily:"'Jost',sans-serif", fontSize:".58rem", letterSpacing:".4em", textTransform:"uppercase", color:"#d4c090", opacity:.7, marginTop:6, position:"relative" }}>{details.day}</p>
+              <div style={{ position:"relative" }}>
+                <AddToCalendarButton
+                  bride={details.bride}
+                  groom={details.groom}
+                  venue={details.venue}
+                  location={details.location}
+                  date={details.date}
+                  month={details.month}
+                  theme="classic"
+                />
+              </div>
             </div>
 
             {/* COUNTDOWN */}
@@ -351,6 +387,16 @@ export default function ClassicWeddingPage() {
               loading="lazy"
             />
 
+            {/* INTERACTIVE BLESSING SHOWER */}
+            <div style={{ paddingTop: 22 }}>
+              <BlessingShowerWidget
+                bride={details.bride}
+                groom={details.groom}
+                theme="classic"
+                onBurst={() => setBurstTick((t) => t + 1)}
+              />
+            </div>
+
             {/* RSVP */}
             <div style={{ background:"linear-gradient(135deg,#2a4a1e,#3d6b2a)", padding:"22px 24px" }}>
               <p style={{ fontFamily:"'Jost',sans-serif", fontSize:".52rem", letterSpacing:".4em", textTransform:"uppercase", color:"#d4c090", textAlign:"center", marginBottom:14, opacity:.8 }}>Kindly RSVP</p>
@@ -376,8 +422,20 @@ export default function ClassicWeddingPage() {
 
           {/* ══ SIDEBAR ══ */}
           <aside style={{ background:"#ffffff", borderRadius:12, border:"1px solid #e2e8f0", padding:28, boxShadow:"0 20px 60px rgba(0,0,0,.1)", position:"sticky", top:28 }}>
-            <div style={{ display:"inline-flex", alignItems:"center", gap:8, background:"#fff1f2", borderRadius:8, padding:"8px 12px", fontSize:13, fontWeight:700, color:"#e11d48", marginBottom:20 }}>
-              <Heart size={15}/> Classic Template
+            <div style={{ display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"space-between", gap:10, marginBottom:20 }}>
+              <div style={{ display:"inline-flex", alignItems:"center", gap:8, background:"#fff1f2", borderRadius:8, padding:"8px 12px", fontSize:13, fontWeight:700, color:"#e11d48" }}>
+                <Heart size={15}/> Classic Template
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setRevealKey((k) => k + 1);
+                  setRevealOpen(true);
+                }}
+                style={{ display:"inline-flex", alignItems:"center", gap:6, background:"#f0fdf4", border:"1px solid #bbf7d0", borderRadius:999, padding:"7px 14px", fontSize:12, fontWeight:700, color:"#166534", cursor:"pointer" }}
+              >
+                <RotateCcw size={13}/> Replay Ring Reveal
+              </button>
             </div>
             <h1 style={{ fontFamily:"'Playfair Display',serif", fontSize:"clamp(1.6rem,3vw,2.4rem)", color:"#0f172a", lineHeight:1.2, fontWeight:800 }}>
               Classic Invitation

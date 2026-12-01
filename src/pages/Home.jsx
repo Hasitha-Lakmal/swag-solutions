@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CONFIG } from '../config';
 import SEO from '../components/SEO';
 import SchemaMarkup from '../components/SchemaMarkup';
 import { assetUrl } from '../utils/assetUrl';
+import PieceAssemblySection from '../components/PieceAssemblySection';
+import { CoastalWaveDivider } from '../components/CoastalDecor';
+import { Reveal, SpotlightCard } from '../components/InteractiveUI';
+import { useSkyMood } from '../context/useSkyMood';
 import {
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
   Boxes,
   Calculator,
@@ -18,6 +21,7 @@ import {
   Headset,
   Heart,
   Image as ImageIcon,
+  Layers,
   Mail,
   MessageCircle,
   Phone,
@@ -26,60 +30,73 @@ import {
   ReceiptText,
   Search,
   ShieldCheck,
-  // Smartphone,
-  Sparkles,
   Table,
   Terminal,
   Type,
   Utensils,
+  X,
+  Zap,
 } from 'lucide-react';
 
 const coreServices = [
   {
-    icon: <Globe size={24} />,
+    num: '01',
+    icon: Globe,
     title: 'Web Solutions',
     desc: 'Fast, responsive websites and web apps built around your workflow.',
+    iconClass: 'bg-blue-600/10 text-blue-700 ring-blue-300/60 group-hover:bg-blue-600 group-hover:text-white',
+    spotlight: 'rgba(59, 130, 246, 0.11)',
+    tags: ['Business Sites', 'Web Apps', 'SEO Ready'],
   },
   {
-    icon: <Code size={24} />,
+    num: '02',
+    icon: Code,
     title: 'Custom Software',
     desc: 'Business systems, dashboards, and automations that reduce manual work.',
+    iconClass: 'bg-amber-600/10 text-amber-700 ring-amber-300/60 group-hover:bg-amber-600 group-hover:text-white',
+    spotlight: 'rgba(217, 119, 6, 0.1)',
+    tags: ['POS & ERP', 'Dashboards', 'Automation'],
   },
-  /*
   {
-    icon: <Smartphone size={24} />,
-    title: 'Mobile Apps',
-    desc: 'Practical Android and iOS experiences for teams, clients, and operations.',
-  },
-  */
-  {
-    icon: <Headset size={24} />,
+    num: '03',
+    icon: Headset,
     title: 'IT Support',
     desc: 'Reliable setup, maintenance, and support for everyday business tech.',
+    iconClass: 'bg-teal-600/10 text-teal-700 ring-teal-300/60 group-hover:bg-teal-600 group-hover:text-white',
+    spotlight: 'rgba(13, 148, 136, 0.11)',
+    tags: ['Setup', 'Training', 'Ongoing Care'],
   },
 ];
 
 const businessTools = [
   {
-    icon: <Table size={22} />,
+    icon: Table,
+    category: 'business',
+    badge: 'Business',
     title: 'Mini Excel POS Tool',
     desc: 'A free lightweight POS utility. For a full sellable system, see GPoS.',
     link: '/tools/excel-pos',
   },
   {
-    icon: <Calculator size={22} />,
+    icon: Calculator,
+    category: 'business',
+    badge: 'Finance',
     title: 'Leasing Calculator',
     desc: 'Calculate installments, rates, and repayment plans quickly.',
     link: '/tools/leasing-calculator',
   },
   {
-    icon: <Printer size={22} />,
+    icon: Printer,
+    category: 'business',
+    badge: 'Banking',
     title: 'Cheque Writer',
     desc: 'Format and print clean bank cheques from the browser.',
     link: '/tools/cheque-writer',
   },
   {
-    icon: <Type size={22} />,
+    icon: Type,
+    category: 'business',
+    badge: 'Finance',
     title: 'Numbers to Words',
     desc: 'Convert amounts into written words for financial documents.',
     link: '/tools/numbers-to-words',
@@ -88,74 +105,113 @@ const businessTools = [
 
 const utilityTools = [
   {
-    icon: <Search size={22} />,
+    icon: Search,
+    category: 'utility',
+    badge: 'Hospitality',
     title: 'Lost & Found DB',
     desc: 'Track hotel lost-and-found items with a simple Excel workflow.',
     link: '/tools/lost-and-found',
   },
   {
-    icon: <Utensils size={22} />,
+    icon: Utensils,
+    category: 'utility',
+    badge: 'Restaurant',
     title: 'Resto Restaurant POS',
     desc: 'Restaurant billing, menu management, reports, and Excel import/export.',
     link: '/tools/resto',
   },
   {
-    icon: <QrCode size={22} />,
+    icon: QrCode,
+    category: 'utility',
+    badge: 'Utility',
     title: 'QR Code Generator',
     desc: 'Create clean QR codes for links, text, and contact details.',
     link: '/tools/qr-generator',
   },
   {
-    icon: <ImageIcon size={22} />,
+    icon: ImageIcon,
+    category: 'utility',
+    badge: 'Media',
     title: 'Image Compressor',
     desc: 'Reduce image file sizes while keeping visible quality.',
     link: '/tools/image-compressor',
   },
   {
-    icon: <FileText size={22} />,
+    icon: FileText,
+    category: 'utility',
+    badge: 'Documents',
     title: 'PDF Tools',
     desc: 'Merge, split, and work with PDF files in the browser.',
     link: '/tools/pdf-tools',
   },
 ];
 
-const weddingSteps = [
-  {
-    title: 'Share the details',
-    desc: 'Couple names, date, venue, photos, RSVP phone number, and any special message.',
-  },
-  {
-    title: 'We build the page',
-    desc: 'A custom invitation webpage with countdown, venue map, guest message, and styling.',
-  },
-  {
-    title: 'Send one link',
-    desc: 'Share the finished invitation link with family and friends through WhatsApp or SMS.',
-  },
-];
+const allTools = [...businessTools, ...utilityTools];
 
-const weddingHighlights = ['Custom couple page', 'Countdown timer', 'Venue map', 'RSVP contact', 'Guest name option', 'Packages from LKR 2,000'];
+const weddingHighlights = [
+  'Couple video & photos',
+  'Twin Rings slide reveal',
+  'Personalized guest links',
+  '100% customized to your style',
+];
 
 const gposFeatures = [
   {
-    icon: <ReceiptText size={22} />,
+    icon: ReceiptText,
     title: 'Sales and billing',
     desc: 'Fast cashier workflow, receipts, discounts, returns, and daily sales tracking.',
+    metric: 'Fast Checkout',
   },
   {
-    icon: <Boxes size={22} />,
+    icon: Boxes,
     title: 'Inventory handling',
     desc: 'Stock control, GRN, item management, low-stock awareness, and product records.',
+    metric: 'Live Stock Sync',
   },
   {
-    icon: <BarChart3 size={22} />,
+    icon: BarChart3,
     title: 'Accounting reports',
     desc: 'Revenue, profit, credit sales, customer savings, and business performance reports.',
+    metric: 'Instant P&L',
   },
   {
-    icon: <ShieldCheck size={22} />,
+    icon: ShieldCheck,
     title: 'Web-based system',
     desc: 'Runs in the browser and can be customized for shops, groceries, pharmacies, and more.',
+    metric: 'Browser Ready',
+  },
+];
+
+const zentaHighlights = [
+  {
+    icon: Calculator,
+    title: 'Daily cash and bank',
+    desc: 'Income, expenses, transfers, cash count and day close for every outlet.',
+  },
+  {
+    icon: Printer,
+    title: 'Cheques under control',
+    desc: 'Issued and received cheques, realise and bounce, and bank reconciliation.',
+  },
+  {
+    icon: Boxes,
+    title: 'Suppliers and customers',
+    desc: 'Bill-wise payments and receipts, returns, statements and aging.',
+  },
+  {
+    icon: BarChart3,
+    title: 'True profit and reports',
+    desc: 'Profit and loss with stock value, balance sheet, cash flow and daily summary.',
+  },
+  {
+    icon: ReceiptText,
+    title: 'HR and payroll',
+    desc: 'Monthly payroll with EPF and ETF, OT, allowances, payslips and staff loans.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Users, audit and backups',
+    desc: 'User rights, a full change log, and automatic backups with one-click restore.',
   },
 ];
 
@@ -183,37 +239,45 @@ const aboutPoints = [
   'Custom support after launch when the business grows',
 ];
 
-const heroCards = [
-  { icon: Globe, title: 'Web Solutions', desc: 'Fast, responsive websites and web apps.', tag: 'Websites · Dashboards · E-commerce', to: { pathname: '/', hash: '#services' }, color: 'text-sky-300', bg: 'bg-sky-500/10', border: 'hover:border-sky-400/30' },
-  { icon: Table, title: 'GPoS POS', desc: 'Complete point-of-sale for shops.', tag: 'Billing · Inventory · Reports', to: '/gpos', color: 'text-emerald-300', bg: 'bg-emerald-500/10', border: 'hover:border-emerald-400/30' },
-  { icon: QrCode, title: 'Free Tools', desc: 'Useful browser-based utilities.', tag: '9+ tools · 100% free', to: { pathname: '/', hash: '#tools' }, color: 'text-blue-300', bg: 'bg-blue-500/10', border: 'hover:border-blue-400/30' },
-  { icon: Heart, title: 'Wedding Cards', desc: 'Custom invitation webpages.', tag: 'Packages from LKR 2,000', to: '/wedding/classic', color: 'text-rose-300', bg: 'bg-rose-500/10', border: 'hover:border-rose-400/30' },
-];
-
 function ToolCard({ tool }) {
+  const Icon = tool.icon;
   return (
-    <Link
-      to={tool.link}
-      className="group flex min-h-40 flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
-    >
-      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-slate-900 text-white transition group-hover:bg-blue-600">
-        {tool.icon}
-      </div>
-      <h4 className="text-base font-bold text-slate-950">{tool.title}</h4>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{tool.desc}</p>
+    <Link to={tool.link} className="group block h-full">
+      <SpotlightCard
+        tilt
+        maxTilt={3.5}
+        spotlightColor="rgba(59, 130, 246, 0.11)"
+        className="sea-glass h-full min-h-44 rounded-3xl p-5"
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f2540]/8 text-[#0f2540] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#0f2540] group-hover:text-white">
+            <Icon size={20} />
+          </div>
+          <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 shadow-2xs transition-colors group-hover:bg-blue-50 group-hover:text-blue-700">
+            {tool.badge}
+          </span>
+        </div>
+        <h4 className="text-base font-bold text-[#0f2540] transition-colors group-hover:text-blue-700">
+          {tool.title}
+        </h4>
+        <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{tool.desc}</p>
+        <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-700 transition-all group-hover:gap-2">
+          Open tool <ArrowRight size={13} />
+        </div>
+      </SpotlightCard>
     </Link>
   );
 }
 
-function PreviewCountdown({ bgClass = "bg-slate-950" }) {
-  const [t, setT] = React.useState({ d: "00", h: "00", m: "00", s: "00" });
+function PreviewCountdown({ bgClass = 'bg-slate-950' }) {
+  const [t, setT] = useState({ d: '42', h: '14', m: '30', s: '00' });
 
-  React.useEffect(() => {
-    const pad = (n) => String(n).padStart(2, "0");
-    const target = new Date("2026-11-15T09:00:00").getTime();
+  useEffect(() => {
+    const pad = (n) => String(n).padStart(2, '0');
+    const fixedTarget = new Date('2026-11-15T09:00:00').getTime();
+    const target = fixedTarget > Date.now() ? fixedTarget : Date.now() + 42 * 86400000 + 14 * 3600000;
     const tick = () => {
-      const dist = target - Date.now();
-      if (dist < 0) return;
+      const dist = Math.max(0, target - Date.now());
       setT({
         d: pad(Math.floor(dist / 86400000)),
         h: pad(Math.floor((dist / 3600000) % 24)),
@@ -227,11 +291,20 @@ function PreviewCountdown({ bgClass = "bg-slate-950" }) {
   }, []);
 
   return (
-    <div className={`grid grid-cols-4 gap-1 ${bgClass} px-4 py-4 text-[#fffef7] border-t border-[#d4c090]/15`}>
-      {[['d', 'Days'], ['h', 'Hours'], ['m', 'Min'], ['s', 'Sec']].map(([k, label]) => (
+    <div className={`grid grid-cols-4 gap-1 border-t border-[#d4c090]/15 ${bgClass} px-4 py-4 text-[#fffef7]`}>
+      {[
+        ['d', 'Days'],
+        ['h', 'Hours'],
+        ['m', 'Min'],
+        ['s', 'Sec'],
+      ].map(([k, label]) => (
         <div key={label}>
-          <span className="block font-serif text-xl font-bold text-white leading-none">{t[k]}</span>
-          <span className="text-[8px] uppercase tracking-wider text-[#e8d5a3] mt-1 block">{label}</span>
+          <span className="block font-serif text-xl font-bold leading-none text-white tabular-nums">
+            {t[k]}
+          </span>
+          <span className="mt-1 block text-[8px] uppercase tracking-wider text-[#e8d5a3]">
+            {label}
+          </span>
         </div>
       ))}
     </div>
@@ -239,926 +312,819 @@ function PreviewCountdown({ bgClass = "bg-slate-950" }) {
 }
 
 const homeSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "WebSite",
-      "@id": "https://swagsolutions.lk/#website",
-      "url": "https://swagsolutions.lk/",
-      "name": "Swag Solutions",
-      "description": "Practical websites, custom software, GPoS POS systems, free tools, and custom wedding invitations in Sri Lanka.",
-      "publisher": { "@id": "https://swagsolutions.lk/#organization" }
+      '@type': 'WebSite',
+      '@id': 'https://swagsolutions.lk/#website',
+      url: 'https://swagsolutions.lk/',
+      name: 'Swag Solutions',
+      description:
+        'Software company in Dambulla, Sri Lanka building GPoS POS systems, Zenta accounting & payroll software, websites, custom business software, digital wedding invitations and free tools.',
+      publisher: { '@id': 'https://swagsolutions.lk/#organization' },
     },
     {
-      "@type": "ProfessionalService",
-      "@id": "https://swagsolutions.lk/#organization",
-      "name": "Swag Solutions",
-      "image": "https://swagsolutions.lk/logo.png",
-      "logo": "https://swagsolutions.lk/logo.png",
-      "url": "https://swagsolutions.lk/",
-      "telephone": "+94706702048",
-      "email": "info@swagsolutions.lk",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "LK",
-        "addressRegion": "Central Province",
-        "addressLocality": "Dambulla"
+      '@type': ['LocalBusiness', 'ProfessionalService'],
+      '@id': 'https://swagsolutions.lk/#organization',
+      name: 'Swag Solutions',
+      alternateName: 'Swag Solutions Dambulla',
+      description:
+        'Software company based in Dambulla, Sri Lanka specializing in GPoS POS systems, Zenta accounting and payroll software, responsive business websites, custom software development, and digital wedding invitations.',
+      image: 'https://swagsolutions.lk/logo.png',
+      logo: 'https://swagsolutions.lk/logo.png',
+      url: 'https://swagsolutions.lk/',
+      telephone: '+94706702048',
+      email: 'info@swagsolutions.lk',
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'LK',
+        addressRegion: 'Central Province',
+        addressLocality: 'Dambulla',
       },
-      "areaServed": { "@type": "Country", "name": "Sri Lanka" },
-      "sameAs": [
-        "https://wa.me/94706702048"
-      ]
-    }
-  ]
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 7.8731,
+        longitude: 80.6517,
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Dambulla' },
+        { '@type': 'City', name: 'Sigiriya' },
+        { '@type': 'City', name: 'Galewela' },
+        { '@type': 'City', name: 'Matale' },
+        { '@type': 'City', name: 'Habarana' },
+        { '@type': 'City', name: 'Kandy' },
+        { '@type': 'City', name: 'Kurunegala' },
+        { '@type': 'AdministrativeArea', name: 'Central Province' },
+        { '@type': 'Country', name: 'Sri Lanka' },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Software, POS & Web Services in Dambulla, Sri Lanka',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'GPoS Web-Based POS Systems in Dambulla & Sri Lanka',
+              url: 'https://swagsolutions.lk/gpos/',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Zenta Accounting & Payroll Software',
+              url: 'https://swagsolutions.lk/zenta/',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Custom Software & Website Development in Dambulla',
+              url: 'https://swagsolutions.lk/',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Custom Digital Wedding Invitations Sri Lanka',
+              url: 'https://swagsolutions.lk/wedding/',
+            },
+          },
+        ],
+      },
+      sameAs: ['https://wa.me/94706702048'],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://swagsolutions.lk/#faq',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Which software company in Dambulla builds POS systems and custom websites?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Swag Solutions is a software company based in Dambulla, Central Province, Sri Lanka that builds custom websites, business software, the GPoS web-based POS system, Zenta accounting and payroll software, and digital wedding invitations.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does Swag Solutions provide POS systems for shops in Dambulla and Matale?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. GPoS by Swag Solutions is a complete web-based POS, billing, GRN, inventory, and profit reporting system tailored for retail shops, groceries, pharmacies, hardware stores, and mini marts across Dambulla, Matale, Sigiriya, Galewela, and all of Sri Lanka.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I try Zenta accounting and payroll software before buying?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Zenta Accounts for Windows 10 and 11 includes a 14-day free trial with all features, including daily cash and bank, cheque tracking, supplier and customer billing, EPF/ETF payroll, and automatic backups.',
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default function Home() {
-  const [previewTemplate, setPreviewTemplate] = React.useState('classic');
+  const { mood } = useSkyMood();
+  const [toolFilter, setToolFilter] = useState('all');
+  const [toolQuery, setToolQuery] = useState('');
+  const [activeGposIdx, setActiveGposIdx] = useState(0);
 
-  const [cardMotions] = React.useState(() => {
-    const shuffle = (arr) => {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-    const ambients = shuffle(['ambFloat', 'ambSway', 'ambBreath', 'ambTilt']);
-    const icons = shuffle(['iconBob', 'iconPulse', 'iconSwing', 'iconSpin']);
-    return Array.from({ length: 4 }, (_, i) => ({
-      ambient: ambients[i],
-      icon: icons[i],
-      dur: (4 + Math.random() * 3).toFixed(2),
-      delay: (Math.random() * 1.5).toFixed(2),
-    }));
-  });
-
-  const [spot, setSpot] = React.useState({ x: -400, y: -400, visible: false });
-  const heroRef = React.useRef(null);
-
-  const handleHeroMove = (e) => {
-    const rect = heroRef.current.getBoundingClientRect();
-    setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top, visible: true });
-  };
-
-  const handleHeroLeave = () => setSpot((s) => ({ ...s, visible: false }));
-
-  const projectMessage = encodeURIComponent('Hi, I want to start a project with Swag Solutions.');
   const weddingMessage = encodeURIComponent('Hi, I want to request a custom wedding invitation webpage.');
   const generalWhatsappMessage = encodeURIComponent('Hi, I want to know more about Swag Solutions.');
 
+  const filteredTools = (
+    toolFilter === 'all'
+      ? allTools
+      : toolFilter === 'business'
+        ? businessTools
+        : utilityTools
+  ).filter((tool) => {
+    const q = toolQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      tool.title.toLowerCase().includes(q) ||
+      tool.desc.toLowerCase().includes(q) ||
+      tool.badge.toLowerCase().includes(q)
+    );
+  });
+
+  // Subtle ambient horizon tint synced gently to the living Oruwa sky mood
+  const ambientGlowClass =
+    mood === 'evening'
+      ? 'bg-amber-300/18'
+      : mood === 'drizzle'
+        ? 'bg-slate-400/18'
+        : 'bg-sky-300/18';
+
   return (
-    <div className="bg-white text-slate-950">
-      <SEO 
-        title="Websites, GPoS POS and Custom Software Sri Lanka" 
-        description="Swag Solutions builds premium websites, custom software, GPoS web-based POS systems, digital wedding invitations, and free tools for Sri Lankan businesses." 
+    <div className="bg-[#e8eff7] text-[#0f2540]">
+      <SEO
+        title="Websites, GPoS POS and Custom Software Sri Lanka"
+        description="Swag Solutions builds premium websites, custom software, GPoS web-based POS systems, digital wedding invitations, and free tools for Sri Lankan businesses."
         keywords="Swag Solutions, free tools, wedding card sri lanka, pos system sri lanka, gpos, web solution colombo, software development sri lanka"
       />
       <SchemaMarkup schema={homeSchema} />
-      <style>{`
-        @keyframes heroReveal {
-          from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
-          to { opacity: 1; transform: translateY(0); filter: blur(0); }
-        }
 
-        @keyframes heroShine {
-          from { background-position: 200% center; }
-          to { background-position: -200% center; }
-        }
+      {/* ──────────────────── MAIN HERO: LIVING SRI LANKAN COASTAL ORUWA ──────────────────── */}
+      <PieceAssemblySection />
 
-        @keyframes serviceRise {
-          from { opacity: 0; transform: translateY(22px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes ringRotate {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes glowPulse {
-          0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
-          50% { box-shadow: 0 0 45px rgba(59, 130, 246, 0.6); }
-        }
-
-        @keyframes orbFloat {
-          0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
-          25% { transform: translate(40px, -25px) scale(1.15); opacity: 0.35; }
-          50% { transform: translate(-15px, -50px) scale(0.85); opacity: 0.15; }
-          75% { transform: translate(-40px, -15px) scale(1.1); opacity: 0.3; }
-        }
-
-        @keyframes shimmerBadge {
-          0% { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
-
-        .hero-title-line {
-          animation: heroReveal .8s cubic-bezier(.2,.8,.2,1) both;
-        }
-
-        .hero-copy-reveal {
-          animation: heroReveal .78s cubic-bezier(.2,.8,.2,1) both;
-        }
-
-        .hero-title-swag {
-          animation:
-            heroReveal .8s cubic-bezier(.2,.8,.2,1) .28s both,
-            heroShine 4.5s ease-in-out 1.1s infinite;
-          background-image: linear-gradient(90deg, #93c5fd 0%, #67e8f9 32%, #ffffff 50%, #67e8f9 68%, #93c5fd 100%);
-          background-size: 220% auto;
-        }
-
-        .service-reveal {
-          opacity: 0;
-          animation: serviceRise .72s cubic-bezier(.2,.8,.2,1) both;
-        }
-
-        .service-scroll-reveal {
-          animation-timeline: view();
-          animation-range: entry 8% cover 32%;
-        }
-
-        .hero-bg-gradient {
-          background-size: cover;
-        }
-
-        .hero-orb {
-          animation: orbFloat 14s ease-in-out infinite;
-        }
-        .hero-orb-2 {
-          animation: orbFloat 18s ease-in-out 4s infinite reverse;
-        }
-        .hero-orb-3 {
-          animation: orbFloat 16s ease-in-out 8s infinite;
-        }
-
-        .hero-cta-glow {
-          animation: glowPulse 3s ease-in-out infinite;
-        }
-
-        .hero-badge-shimmer {
-          background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.08) 100%);
-          background-size: 200% 100%;
-          animation: shimmerBadge 4s ease-in-out infinite;
-        }
-
-        .hero-card-reveal {
-          animation: heroReveal .7s cubic-bezier(.2,.8,.2,1) both;
-        }
-
-        @keyframes ambFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-
-        @keyframes ambSway {
-          0%, 100% { transform: translateX(0) rotate(0deg); }
-          50% { transform: translateX(8px) rotate(1.2deg); }
-        }
-
-        @keyframes ambBreath {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.03); }
-        }
-
-        @keyframes ambTilt {
-          0%, 100% { transform: rotate(0deg); }
-          50% { transform: rotate(-1.5deg); }
-        }
-
-        @keyframes iconBob {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-5px); }
-        }
-
-        @keyframes iconPulse {
-          0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
-          50% { transform: scale(1.12); box-shadow: 0 0 18px rgba(255,255,255,0.18); }
-        }
-
-        @keyframes iconSwing {
-          0%, 100% { transform: rotate(-8deg); }
-          50% { transform: rotate(8deg); }
-        }
-
-        @keyframes iconSpin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        .hero-card-ambient {
-          will-change: transform;
-          animation: var(--amb-name, ambFloat) var(--amb-dur, 5s) var(--amb-delay, 0s) infinite ease-in-out;
-        }
-
-        .hero-icon-motion {
-          transform-origin: center 35%;
-          animation: var(--icon-name, iconBob) var(--icon-dur, 5s) ease-in-out var(--icon-delay, 0s) infinite;
-        }
-
-        @keyframes meshDrift {
-          0% { transform: translate(0, 0) scale(1); }
-          50% { transform: translate(-3%, -2%) scale(1.08); }
-          100% { transform: translate(2%, 3%) scale(1.04); }
-        }
-
-        @keyframes gridPan {
-          from { background-position: 0 0; }
-          to { background-position: 88px 88px; }
-        }
-
-        @keyframes dotTwinkle {
-          0%, 100% { opacity: 0.05; transform: scale(0.6); }
-          50% { opacity: var(--tw-op, 0.9); transform: scale(1); }
-        }
-
-        .hero-mesh {
-          position: absolute;
-          inset: -10%;
-          pointer-events: none;
-          background:
-            radial-gradient(ellipse 40% 32% at 15% 20%, rgba(59, 130, 246, 0.28), transparent 60%),
-            radial-gradient(ellipse 36% 28% at 85% 22%, rgba(139, 92, 246, 0.24), transparent 60%),
-            radial-gradient(ellipse 42% 34% at 72% 82%, rgba(16, 185, 129, 0.16), transparent 60%),
-            radial-gradient(ellipse 46% 38% at 22% 78%, rgba(236, 72, 153, 0.13), transparent 60%),
-            linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.9) 50%, rgba(30, 41, 59, 0.65));
-          animation: meshDrift 22s ease-in-out infinite alternate;
-          will-change: transform;
-        }
-
-        .hero-grid-pan {
-          background-image: linear-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.65) 1px, transparent 1px);
-          background-size: 44px 44px;
-          animation: gridPan 60s linear infinite;
-        }
-
-        .hero-spotlight {
-          position: absolute;
-          border-radius: 9999px;
-          pointer-events: none;
-          background: radial-gradient(circle, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.1) 50%, transparent 72%);
-          will-change: left, top, opacity;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-title-line,
-          .hero-copy-reveal,
-          .hero-title-swag,
-          .service-reveal,
-          .hero-card-reveal,
-          .hero-card-ambient,
-          .hero-icon-motion,
-          .hero-mesh,
-          .hero-grid-pan,
-          .hero-spotlight,
-          .hero-orb,
-          .hero-orb-2,
-          .hero-orb-3 {
-            animation: none !important;
-            opacity: 1;
-          }
-          [style*="ringRotate"] {
-            animation: none !important;
-          }
-        }
-      `}</style>
-
-      <section id="home" ref={heroRef} onMouseMove={handleHeroMove} onMouseLeave={handleHeroLeave} className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="hero-mesh" />
-        <div className="hero-grid-pan absolute inset-0 opacity-[0.05]" />
-
+      {/* ──────────────────── SERVICES SECTION (CALM COASTAL GLASS) ──────────────────── */}
+      <section id="services" className="relative overflow-hidden bg-[#edf3fa] px-6 py-22">
         <div
-          className="hero-spotlight"
-          style={{
-            left: spot.x,
-            top: spot.y,
-            width: 420,
-            height: 420,
-            transform: 'translate(-50%, -50%)',
-            opacity: spot.visible ? 1 : 0,
-            transition: 'left .5s ease-out, top .5s ease-out, opacity .45s ease',
-          }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full blur-3xl transition-colors duration-[4000ms] ${ambientGlowClass}`}
         />
-
-        <div className="hero-orb pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-blue-600/15 blur-3xl" />
-        <div className="hero-orb-2 pointer-events-none absolute -right-32 top-0 h-[28rem] w-[28rem] rounded-full bg-violet-500/12 blur-3xl" />
-        <div className="hero-orb-3 pointer-events-none absolute left-1/3 top-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-
-        <div className="pointer-events-none absolute right-[-5%] top-[10%] h-[600px] w-[600px] rounded-full border border-white/[0.04] opacity-60" style={{ animation: 'ringRotate 40s linear infinite' }} />
-
-        <div className="relative mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[.95fr_1.05fr]">
-          <div className="max-w-2xl">
-            <div className="hero-copy-reveal hero-badge-shimmer mb-5 inline-flex items-center gap-2 overflow-hidden rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm font-semibold text-slate-100 backdrop-blur">
-              <ShieldCheck size={16} className="text-emerald-300" />
-              Websites, POS systems, tools, and wedding pages
+        <div className="relative mx-auto max-w-7xl">
+          <Reveal>
+            <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
+              <div>
+                <span className="sea-glass inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                  <Zap size={13} /> What we do
+                </span>
+                <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                  Build the useful parts of your digital business.
+                </h2>
+              </div>
+              <p className="text-lg leading-8 text-slate-600 lg:pl-8">
+                We focus on clean implementation, maintainable systems, and interfaces your
+                team can actually use every day.
+              </p>
             </div>
+          </Reveal>
 
-            <h1 className="text-4xl font-black leading-tight text-white md:text-6xl">
-              <span className="hero-title-line block">Build it fast.</span>
-              <span className="hero-title-swag block bg-clip-text text-transparent">Run it smarter.</span>
-            </h1>
-
-            <p className="hero-copy-reveal mt-6 max-w-xl text-lg leading-8 text-slate-200" style={{ animationDelay: '520ms' }}>
-              Swag Solutions builds practical digital products for Sri Lankan businesses:
-              polished websites, GPoS POS systems, useful browser tools, and custom wedding invitation pages.
-            </p>
-
-            <div className="hero-copy-reveal mt-8 grid gap-3 text-sm text-slate-200 sm:grid-cols-3" style={{ animationDelay: '620ms' }}>
-              {[
-                { icon: Globe, label: 'Web builds', color: 'text-sky-300', hover: 'hover:border-sky-500/30 hover:bg-sky-500/10' },
-                { icon: Table, label: 'GPoS POS', color: 'text-emerald-300', hover: 'hover:border-emerald-500/30 hover:bg-emerald-500/10' },
-                { icon: Heart, label: 'Wedding cards', color: 'text-rose-300', hover: 'hover:border-rose-500/30 hover:bg-rose-500/10' },
-              ].map(({ icon: Icon, label, color, hover }) => (
-                <div key={label} className={`flex cursor-default items-center gap-2 rounded-lg border border-white/10 bg-white/8 px-3 py-2 transition-all duration-300 ${hover}`}>
-                  <Icon size={16} className={color} />
-                  {label}
-                </div>
-              ))}
-            </div>
-
-            <div className="hero-copy-reveal mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '720ms' }}>
-              <a
-                href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${projectMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-cta-glow inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-950/30 transition-all duration-300 hover:bg-blue-500 hover:scale-[1.03]"
-              >
-                Start a Project
-                <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-              <Link
-                to={{ pathname: '/', hash: '#tools' }}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur transition-all duration-300 hover:bg-white/15 hover:scale-[1.02]"
-              >
-                Explore Free Tools
-              </Link>
-            </div>
-          </div>
-
-          <div
-            className="hero-copy-reveal relative grid grid-cols-1 gap-4 self-center sm:grid-cols-2"
-            style={{ animationDelay: '780ms' }}
-          >
-            {heroCards.map(({ icon: Icon, title, desc, tag, to, color, bg, border }, i) => {
-              const motion = cardMotions[i];
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {coreServices.map((service, index) => {
+              const Icon = service.icon;
               return (
-                <div
-                  key={title}
-                  className="hero-card-ambient"
-                  style={{
-                    '--amb-name': motion.ambient,
-                    '--amb-dur': `${motion.dur}s`,
-                    '--amb-delay': `${motion.delay}s`,
-                  }}
-                >
-                  <Link
-                    to={to}
-                    className={`hero-card-reveal group relative flex h-full flex-col rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur-md transition-all duration-300 hover:z-10 hover:scale-110 hover:bg-white/10 hover:border-white/25 hover:shadow-[0_22px_55px_rgba(0,0,0,0.55)] ${border}`}
-                    style={{ animationDelay: `${780 + i * 100}ms` }}
+                <Reveal key={service.title} delay={index * 90}>
+                  <SpotlightCard
+                    tilt
+                    maxTilt={4}
+                    spotlightColor={service.spotlight}
+                    className="sea-glass group h-full rounded-3xl p-7"
                   >
-                    <ArrowUpRight size={16} className="absolute right-4 top-4 text-slate-500 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    <div
-                      className={`hero-icon-motion mb-4 flex h-10 w-10 items-center justify-center rounded-lg ${bg}`}
-                      style={{
-                        '--icon-name': motion.icon,
-                        '--icon-dur': `${motion.dur}s`,
-                        '--icon-delay': `${motion.delay}s`,
-                      }}
-                    >
-                      <Icon size={20} className={color} />
+                    <div className="mb-6 flex items-center justify-between">
+                      <div
+                        className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 transition-all duration-300 group-hover:scale-105 ${service.iconClass}`}
+                      >
+                        <Icon size={22} />
+                      </div>
+                      <span className="font-mono text-xs font-bold tracking-widest text-slate-400 transition-colors group-hover:text-blue-600">
+                        {service.num}
+                      </span>
                     </div>
-                    <h3 className="text-sm font-bold text-white">{title}</h3>
-                    <p className="mt-1 text-xs leading-5 text-slate-400">{desc}</p>
-                    <span className="mt-3 inline-block rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-300 transition-colors duration-300 group-hover:border-white/20 group-hover:bg-white/10">
-                      {tag}
-                    </span>
-                  </Link>
-                </div>
+                    <h3 className="text-xl font-bold text-[#0f2540]">{service.title}</h3>
+                    <p className="mt-2.5 flex-1 text-sm leading-7 text-slate-600">{service.desc}</p>
+                    <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-200/70 pt-5">
+                      {service.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-white/80 px-3 py-1 text-[11px] font-semibold text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
-      <section id="services" className="border-b border-slate-200 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[.78fr_1.22fr] lg:items-end">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-600">What we do</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-                Build the useful parts of your digital business.
-              </h2>
-            </div>
-            <p className="text-lg leading-8 text-slate-600">
-              We focus on clean implementation, maintainable systems, and interfaces your
-              team can actually use every day.
-            </p>
-          </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {coreServices.map((service, index) => (
-              <div
-                key={service.title}
-                className="service-reveal service-scroll-reveal rounded-lg border border-slate-200 bg-slate-50 p-6"
-                style={{ animationDelay: `${index * 120}ms` }}
-              >
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-blue-600 text-white">
-                  {service.icon}
+      <CoastalWaveDivider fill="#dfeeec" accent="#0d9488" className="bg-[#edf3fa]" />
+
+      {/* ──────────────────── GPOS SHOWCASE (LAGOON TEAL SEA-GLASS) ──────────────────── */}
+      <section
+        id="gpos"
+        className="relative overflow-hidden bg-gradient-to-b from-[#dfeeec] via-[#e6f1f0] to-[#e4eff4] px-6 py-22"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-[.94fr_1.06fr] lg:items-center">
+            <Reveal>
+              <div>
+                <div className="sea-glass mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+                  <Table size={14} />
+                  GPoS web-based POS system
                 </div>
-                <h3 className="text-lg font-bold text-slate-950">{service.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{service.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+                <h2 className="text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                  A complete POS system for shops that need{' '}
+                  <span className="text-gradient-emerald bg-clip-text text-transparent">
+                    more than simple billing.
+                  </span>
+                </h2>
+                <p className="mt-5 text-base leading-8 text-slate-600">
+                  GPoS is our full business management system built for sales, inventory,
+                  accounting reports, stock handling, and day-to-day shop operations. It is
+                  user friendly, easy to learn, and built without unnecessary complexity.
+                </p>
 
-      <section id="gpos" className="border-b border-slate-200 bg-slate-950 px-6 py-20 text-white">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-            <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-sm font-bold uppercase tracking-wider text-emerald-300">
-                <Table size={16} />
-                GPoS web-based POS system
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    to="/gpos"
+                    className="btn-3d-emerald btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-white"
+                  >
+                    View GPoS page
+                    <ArrowRight size={18} />
+                  </Link>
+                  <a
+                    href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=Hi%2C%20I%20want%20to%20know%20more%20about%20GPoS%20POS%20system.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-[#0f2540] hover:text-teal-800"
+                  >
+                    WhatsApp GPoS
+                    <MessageCircle size={17} />
+                  </a>
+                  <a
+                    href={assetUrl('gpos-brochure.pdf')}
+                    download
+                    className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-slate-700 hover:text-[#0f2540]"
+                  >
+                    Download PDF brochure
+                    <Download size={17} />
+                  </a>
+                  <Link
+                    to={{ pathname: '/', hash: '#tools' }}
+                    className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-white/60 hover:text-[#0f2540]"
+                  >
+                    View free tools
+                  </Link>
+                </div>
               </div>
-              <h2 className="text-3xl font-black tracking-tight md:text-5xl">
-                A complete POS system for shops that need more than simple billing.
-              </h2>
-              <p className="mt-5 text-base leading-8 text-slate-300">
-                GPoS is our full business management system built for sales, inventory,
-                accounting reports, stock handling, and day-to-day shop operations. It is
-                user friendly, easy to learn, and built without unnecessary complexity.
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {gposFeatures.map((feature, idx) => {
+                  const Icon = feature.icon;
+                  const isSelected = activeGposIdx === idx;
+                  return (
+                    <div
+                      key={feature.title}
+                      onMouseEnter={() => setActiveGposIdx(idx)}
+                      onClick={() => setActiveGposIdx(idx)}
+                      className="cursor-pointer"
+                    >
+                      <SpotlightCard
+                        tilt
+                        maxTilt={4}
+                        spotlightColor="rgba(13, 148, 136, 0.13)"
+                        className={`sea-glass h-full rounded-3xl p-5 transition-all ${
+                          isSelected ? 'ring-2 ring-teal-500/50' : ''
+                        }`}
+                      >
+                        <div className="mb-4 flex items-center justify-between">
+                          <div
+                            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-colors ${
+                              isSelected
+                                ? 'bg-teal-600 text-white shadow-sm'
+                                : 'bg-teal-600/12 text-teal-700'
+                            }`}
+                          >
+                            <Icon size={20} />
+                          </div>
+                          <span className="rounded-full bg-teal-50/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-800">
+                            {feature.metric}
+                          </span>
+                        </div>
+                        <h3 className="text-base font-bold text-[#0f2540]">{feature.title}</h3>
+                        <p className="mt-1.5 text-sm leading-6 text-slate-600">{feature.desc}</p>
+                      </SpotlightCard>
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={160}>
+            <div className="sea-glass mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center">
+              <p className="text-sm leading-7 text-slate-700">
+                Suitable for retail shops, grocery stores, pharmacies, hardware stores,
+                mini marts, and small businesses that need a reliable web-based POS system.
+                Features and workflow can be customized according to the customer&apos;s business.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/gpos"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400"
-                >
-                  View GPoS page
-                  <ArrowRight size={18} />
-                </Link>
-                <a
-                  href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=Hi%2C%20I%20want%20to%20know%20more%20about%20GPoS%20POS%20system.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/15"
-                >
-                  WhatsApp GPoS
-                  <MessageCircle size={18} />
-                </a>
-                <a
-                  href={assetUrl('gpos-brochure.pdf')}
-                  download
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/15"
-                >
-                  Download PDF brochure
-                  <Download size={18} />
-                </a>
-                <Link
-                  to={{ pathname: '/', hash: '#tools' }}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-6 py-3 font-semibold text-white transition hover:bg-white/15"
-                >
-                  View free tools
-                </Link>
-              </div>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1.5 text-xs font-bold text-teal-800">
+                <span className="h-2 w-2 rounded-full bg-teal-500" />
+                Customizable Workflow
+              </span>
             </div>
+          </Reveal>
+        </div>
+      </section>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {gposFeatures.map((feature) => (
-                <div key={feature.title} className="rounded-lg border border-white/10 bg-white/10 p-5 backdrop-blur">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-400 text-slate-950">
-                    {feature.icon}
-                  </div>
-                  <h3 className="text-lg font-bold">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{feature.desc}</p>
+      <CoastalWaveDivider fill="#e2ecf7" accent="#3b82f6" className="bg-[#e4eff4]" />
+
+      {/* ──────────────────── ZENTA SHOWCASE (OCEAN BLUE SEA-GLASS) ──────────────────── */}
+      <section id="zenta" className="relative overflow-hidden bg-[#e2ecf7] px-6 py-22">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-[.92fr_1.08fr] lg:items-center">
+            <Reveal>
+              <div>
+                <div className="sea-glass mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                  <ReceiptText size={14} />
+                  Zenta accounts system
                 </div>
-              ))}
-            </div>
-          </div>
+                <h2 className="text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                  Every rupee of your shop,{' '}
+                  <span className="text-gradient-blue bg-clip-text text-transparent">
+                    under control.
+                  </span>
+                </h2>
+                <p className="mt-5 text-base leading-8 text-slate-600">
+                  Zenta is our Windows accounting and payroll software. It keeps cash, bank,
+                  cheques, suppliers, customers, staff salaries and profit in one place, across
+                  several PCs and outlets.
+                </p>
 
-          <div className="mt-10 rounded-lg border border-white/10 bg-white/5 p-5">
-            <p className="text-sm leading-7 text-slate-300">
-              Suitable for retail shops, grocery stores, pharmacies, hardware stores,
-              mini marts, and small businesses that need a reliable web-based POS system.
-              Features and workflow can be customized according to the customer&apos;s business.
-            </p>
+                <div className="sea-glass mt-6 flex items-center gap-4 rounded-3xl p-4">
+                  <img
+                    src={assetUrl('zenta/zenta-icon.png')}
+                    alt="Zenta icon"
+                    className="h-12 w-12 shrink-0 rounded-2xl shadow-xs"
+                  />
+                  <div>
+                    <p className="text-sm font-bold text-[#0f2540]">Zenta Desktop · Windows 10 / 11</p>
+                    <p className="text-xs text-slate-600">
+                      14-day free trial with every feature · Multi-PC &amp; automatic backups
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    to="/zenta"
+                    className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white"
+                  >
+                    View Zenta page
+                    <ArrowRight size={18} />
+                  </Link>
+                  <a
+                    href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Zenta%20Accounts.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold text-[#0f2540] hover:text-blue-700"
+                  >
+                    WhatsApp Zenta
+                    <MessageCircle size={18} />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {zentaHighlights.map(({ icon: Icon, title, desc }) => (
+                  <SpotlightCard
+                    key={title}
+                    tilt
+                    maxTilt={3.5}
+                    spotlightColor="rgba(37, 99, 235, 0.11)"
+                    className="sea-glass group rounded-3xl p-5"
+                  >
+                    <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600/12 text-blue-700 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                      <Icon size={19} />
+                    </div>
+                    <h3 className="text-base font-bold text-[#0f2540]">{title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-slate-600">{desc}</p>
+                  </SpotlightCard>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section id="zenta" className="border-b border-slate-200 bg-slate-50 px-6 py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-            <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-blue-600/20 bg-blue-600/10 px-3 py-2 text-sm font-bold uppercase tracking-wider text-blue-700">
-                <ReceiptText size={16} />
-                Zenta accounts system
+      <CoastalWaveDivider fill="#f1ecee" accent="#f59e0b" className="bg-[#e2ecf7]" />
+
+      {/* ──────────────────── WEDDING CARDS (CLEAN COASTAL + COUPLE VIDEO PREVIEW) ──────────────────── */}
+      <section
+        id="wedding"
+        className="relative bg-gradient-to-b from-[#f1ecee] via-[#eff1f6] to-[#edf2f8] px-6 py-22"
+      >
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
+          <Reveal>
+            <div className="max-w-xl">
+              <div className="sea-glass mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600">
+                <Heart size={14} className="animate-heart-pulse" />
+                Custom wedding webpages
               </div>
-              <h2 className="text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-                Every rupee of your shop, under control.
+              <h2 className="text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                A private wedding page, crafted just for your story.
               </h2>
               <p className="mt-5 text-base leading-8 text-slate-600">
-                Zenta is our Windows accounting and payroll software. It keeps cash, bank,
-                cheques, suppliers, customers, staff salaries and profit in one place, across
-                several PCs and outlets.
+                Share one clean link with family and friends via WhatsApp or SMS — complete with
+                your couple video animation, live countdown, venue map, and personalized guest names.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+              {/* Clear Sample Note */}
+              <div className="sea-glass mt-6 rounded-2xl px-5 py-4 text-sm leading-6 text-slate-700">
+                <span className="font-bold text-[#0f2540]">Just a sample —</span> every color,
+                layout, video, photo, and wording is customized completely around your wedding.
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {weddingHighlights.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs"
+                  >
+                    <CheckCircle2 size={14} className="text-teal-600" />
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
                 <Link
-                  to="/zenta"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
+                  to="/wedding"
+                  className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white"
                 >
-                  View Zenta page
-                  <ArrowRight size={18} />
+                  View Live Sample
+                  <ArrowRight size={16} />
                 </Link>
                 <a
-                  href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Zenta%20Accounts.`}
+                  href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${weddingMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-800 transition hover:border-blue-300"
+                  className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-[#0f2540] hover:text-blue-700"
                 >
-                  WhatsApp Zenta
-                  <MessageCircle size={18} />
+                  <MessageCircle size={16} />
+                  Customize Yours
                 </a>
               </div>
-              <p className="mt-4 text-sm text-slate-500">Windows 10 / 11 · 14-day free trial with every feature</p>
             </div>
+          </Reveal>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                { icon: Calculator, title: 'Daily cash and bank', desc: 'Income, expenses, transfers, cash count and day close for every outlet.' },
-                { icon: Printer, title: 'Cheques under control', desc: 'Issued and received cheques, realise and bounce, and bank reconciliation.' },
-                { icon: Boxes, title: 'Suppliers and customers', desc: 'Bill-wise payments and receipts, returns, statements and aging.' },
-                { icon: BarChart3, title: 'True profit and reports', desc: 'Profit and loss with stock value, balance sheet, cash flow and daily summary.' },
-                { icon: ReceiptText, title: 'HR and payroll', desc: 'Monthly payroll with EPF and ETF, OT, allowances, payslips and staff loans.' },
-                { icon: ShieldCheck, title: 'Users, audit and backups', desc: 'User rights, a full change log, and automatic backups with one-click restore.' },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-lg border border-slate-200 bg-white p-5">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">
-                    <Icon size={20} />
+          {/* Clean Floating Mobile Frame Playing the Couple Video Animation */}
+          <Reveal delay={120}>
+            <div className="flex justify-center">
+              <SpotlightCard
+                tilt
+                maxTilt={5}
+                spotlightColor="rgba(223, 183, 108, 0.2)"
+                className="sea-glass w-full max-w-[320px] rounded-[36px] p-3"
+              >
+                <div className="overflow-hidden rounded-[28px] border border-[#dfb76c]/45 bg-[#fffef9] text-center shadow-xl">
+                  {/* Live Couple Video Animation */}
+                  <div className="relative h-64 overflow-hidden bg-[#0f2540]">
+                    <video
+                      src={assetUrl('wedding/couple-video.mp4')}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: 'center 25%' }}
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#fffef9] via-transparent to-[#0f2540]/30" />
+                    <span className="absolute right-3 top-3 rounded-full bg-black/35 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-[#f3e1b9] backdrop-blur-xs">
+                      Sample
+                    </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-950">{title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">{desc}</p>
+
+                  {/* Minimal Couple Typography */}
+                  <div className="px-5 pb-5 pt-2">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#c9a84c]">
+                      The wedding of
+                    </p>
+                    <p className="mt-1.5 font-serif text-3xl italic leading-tight text-[#0f2540]">
+                      Sachini &amp; Tharindu
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-slate-500">
+                      15 November · Sigiriya, Sri Lanka
+                    </p>
+                  </div>
+
+                  {/* Live Ticking Countdown */}
+                  <PreviewCountdown bgClass="bg-[#0f2540]" />
                 </div>
-              ))}
+              </SpotlightCard>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section id="wedding" className="border-b border-slate-200 bg-slate-50 px-6 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-center">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-rose-600">
-              <Heart size={16} className="animate-heart-pulse" />
-              Custom wedding webpages
-            </div>
-            <h2 className="text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-              Not just a card. A private wedding page with one shareable link.
-            </h2>
-            <p className="mt-5 text-base leading-8 text-slate-600">
-              When someone requests an invitation, we create a dedicated webpage for that
-              couple. They can share the link with guests through WhatsApp, SMS, or social media.
-            </p>
+      <CoastalWaveDivider fill="#edf3fa" accent="#60a5fa" className="bg-[#edf2f8]" />
 
-            <div className="mt-7 flex flex-wrap gap-2">
-              {weddingHighlights.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-2 rounded-lg border border-rose-100 bg-white px-3 py-2 text-sm font-semibold text-slate-700"
-                >
-                  <CheckCircle2 size={15} className="text-rose-500" />
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-col gap-3 lg:flex-row">
-              <Link
-                to="/wedding/classic"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 px-5 py-3 text-sm font-bold text-white transition shadow-sm"
-              >
-                View Classic
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/wedding/navy"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 px-5 py-3 text-sm font-bold text-white transition shadow-md shadow-indigo-500/10"
-              >
-                View Navy
-                <Sparkles size={15} className="text-[#dfb76c]" />
-              </Link>
-              <a
-                href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${weddingMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-rose-200"
-              >
-                Request wedding page
-              </a>
-            </div>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-center">
-            <div className="space-y-4">
-              {weddingSteps.map((step, index) => (
-                <div key={step.title} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-                  <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-rose-600 text-sm font-black text-white">
-                    {index + 1}
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-950">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-4">
-              {/* Interactive Card Template Selector */}
-              <div className="flex justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setPreviewTemplate('classic')}
-                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg border transition-all ${
-                    previewTemplate === 'classic'
-                      ? 'bg-rose-500 border-rose-500 text-white shadow-md'
-                      : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
-                  }`}
-                >
-                  Classic
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPreviewTemplate('luxury')}
-                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg border transition-all flex items-center gap-1.5 ${
-                    previewTemplate === 'luxury'
-                      ? 'bg-gradient-to-r from-blue-700 to-indigo-700 border-indigo-700 text-white shadow-md'
-                      : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
-                  }`}
-                >
-                  Navy
-                  <Sparkles size={12} className="text-[#dfb76c]" />
-                </button>
-              </div>
-
-              {previewTemplate === 'classic' ? (
-                /* ── Classic Preview ── */
-                <div className="rounded-lg border border-[#d4c090]/30 bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-950 p-5 shadow-2xl relative overflow-hidden flex justify-center items-center">
-                  <div className="overflow-hidden rounded-lg bg-[#fffef7] text-center shadow-2xl border border-[#d4c090] outline outline-1 outline-offset-[-4px] outline-[#d4c090] max-w-sm w-full hover:scale-[1.02] transition-transform duration-500 ease-out">
-                    {/* Couple Image Preview */}
-                    <div className="relative overflow-hidden h-48">
-                      <img 
-                        src={assetUrl('wedding/couple.png')}
-                        alt="Couple Preview" 
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover" 
-                        style={{ objectPosition: 'center 15%' }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#fffef7] via-transparent to-transparent" />
-                    </div>
-
-                    <div className="px-6 py-5">
-                      <p className="text-[9px] font-bold uppercase tracking-[.4em] text-[#c9a84c]">
-                        The wedding of
-                      </p>
-                      <p className="mt-2 font-serif text-3xl italic text-[#1a2e1a]">Sachini</p>
-                      
-                      {/* Botanical / Sparkle Divider style */}
-                      <div className="flex items-center gap-2 px-6 my-2.5 justify-center">
-                        <span className="h-[1px] w-8 bg-[#d4c090]/40" />
-                        <span className="text-[#c9a84c] text-[10px]">✦</span>
-                        <span className="h-[1px] w-8 bg-[#d4c090]/40" />
-                      </div>
-                      
-                      <p className="font-serif text-3xl italic text-[#1a2e1a]">Tharindu</p>
-                    </div>
-
-                    {/* Save the Date block (Emerald Green Theme) */}
-                    <div className="bg-[#2a4a1e] px-6 py-5 text-[#fffef7]">
-                      <p className="text-[9px] font-bold uppercase tracking-[.4em] text-[#e8d5a3]">Save the date</p>
-                      <p className="mt-1 font-serif text-4xl font-bold">15</p>
-                      <p className="font-serif text-base italic text-[#e8d5a3] mt-0.5">November, 2026</p>
-                    </div>
-
-                    {/* Real-time Ticking Countdown */}
-                    <PreviewCountdown bgClass="bg-[#1a2e1a]" />
-                  </div>
-                </div>
-              ) : (
-                /* ── Navy Preview ── */
-                <div className="rounded-lg border border-indigo-900/30 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 p-5 shadow-2xl relative overflow-hidden flex justify-center items-center">
-                  {/* Floating sparkles background effect */}
-                  <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#dfb76c_1px,transparent_1px)] [background-size:16px_16px]" />
-                  
-                  <div className="overflow-hidden rounded-lg bg-[#fffef9] text-center shadow-2xl border border-[#dfb76c] outline outline-1 outline-offset-[-4px] outline-[#dfb76c] max-w-sm w-full hover:scale-[1.02] transition-transform duration-500 ease-out relative z-10">
-                    {/* Rings Image Preview */}
-                    <div className="relative overflow-hidden h-48">
-                      <img 
-                        src={assetUrl('wedding/rings.png')}
-                        alt="Rings Preview" 
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover" 
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#fffef9] via-transparent to-transparent" />
-                    </div>
-
-                    <div className="px-6 py-5">
-                      <p className="text-[9px] font-bold uppercase tracking-[.4em] text-[#dfb76c]">
-                        The wedding of
-                      </p>
-                      <p className="mt-2 font-serif text-3xl italic text-[#0f2b48]">Sachini</p>
-                      
-                      {/* Botanical / Sparkle Divider style */}
-                      <div className="flex items-center gap-2 px-6 my-2.5 justify-center">
-                        <span className="h-[1px] w-8 bg-[#dfb76c]/40" />
-                        <span className="text-[#dfb76c] text-[10px]">✦ ✦ ✦</span>
-                        <span className="h-[1px] w-8 bg-[#dfb76c]/40" />
-                      </div>
-                      
-                      <p className="font-serif text-3xl italic text-[#0f2b48]">Tharindu</p>
-                    </div>
-
-                    {/* Save the Date block (Royal Navy Theme) */}
-                    <div className="bg-[#0e2444] px-6 py-5 text-[#fffef9] border-t border-[#dfb76c]/20">
-                      <p className="text-[9px] font-bold uppercase tracking-[.4em] text-[#dfb76c]">Save the date</p>
-                      <p className="mt-1 font-serif text-4xl font-bold">15</p>
-                      <p className="font-serif text-base italic text-[#dfb76c] mt-0.5">November, 2026</p>
-                    </div>
-
-                    {/* Real-time Ticking Countdown */}
-                    <PreviewCountdown bgClass="bg-[#091325]" />
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tools" className="border-b border-slate-200 px-6 py-20">
+      {/* ──────────────────── FREE TOOLS SECTION ──────────────────── */}
+      <section id="tools" className="bg-[#edf3fa] px-6 py-22">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-600">Free tools</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-                Useful browser tools, ready to use.
-              </h2>
-            </div>
-            <p className="max-w-xl text-base leading-7 text-slate-600">
-              Small utilities for business, finance, hospitality, files, and everyday admin work.
-            </p>
-          </div>
+          <Reveal>
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <span className="sea-glass inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                  <Layers size={13} /> Free browser tools
+                </span>
+                <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                  Useful browser tools, ready to use.
+                </h2>
+                <p className="mt-3 max-w-xl text-base leading-7 text-slate-600">
+                  Small utilities for business, finance, hospitality, files, and everyday admin work.
+                </p>
+              </div>
 
-          <div className="mb-10">
-            <h3 className="mb-5 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator size={22} className="text-blue-600" />
-              Business and finance
-            </h3>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {businessTools.map((tool) => (
-                <ToolCard key={tool.title} tool={tool} />
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="relative">
+                  <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={toolQuery}
+                    onChange={(e) => setToolQuery(e.target.value)}
+                    placeholder="Search tools..."
+                    aria-label="Search free tools"
+                    className="w-full rounded-full border border-white/80 bg-white/75 py-2.5 pl-9 pr-8 text-sm text-slate-800 shadow-xs backdrop-blur outline-none transition-all placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100 sm:w-52"
+                  />
+                  {toolQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setToolQuery('')}
+                      aria-label="Clear search"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                    >
+                      <X size={14} />
+                    </button>
+                  )}
+                </div>
+
+                <div className="sea-glass inline-flex w-fit flex-wrap gap-1 rounded-full p-1">
+                  {[
+                    { id: 'all', label: `All (${allTools.length})` },
+                    { id: 'business', label: `Business (${businessTools.length})` },
+                    { id: 'utility', label: `Utilities (${utilityTools.length})` },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setToolFilter(tab.id)}
+                      className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-all sm:text-sm ${
+                        toolFilter === tab.id
+                          ? 'bg-[#0f2540] text-white shadow-sm'
+                          : 'text-slate-600 hover:text-[#0f2540]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {filteredTools.length > 0 ? (
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredTools.map((tool, index) => (
+                <Reveal key={tool.title} delay={(index % 3) * 60}>
+                  <ToolCard tool={tool} />
+                </Reveal>
               ))}
             </div>
-          </div>
-
-          <div>
-            <h3 className="mb-5 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Terminal size={22} className="text-blue-600" />
-              Utilities
-            </h3>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {utilityTools.map((tool) => (
-                <ToolCard key={tool.title} tool={tool} />
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-5 rounded-lg border border-slate-200 bg-slate-950 p-6 text-white lg:grid-cols-[.82fr_1.18fr] lg:items-center lg:p-8">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-blue-300">Need a business version?</p>
-              <h3 className="mt-3 text-2xl font-black tracking-tight md:text-3xl">
-                Free tools are a starting point. We can build the full workflow.
-              </h3>
-              <p className="mt-4 text-sm leading-7 text-slate-300">
-                Try the tools, then contact us when you need branded screens, user accounts,
-                reports, backups, or a custom system for your shop, hotel, office, or event.
+          ) : (
+            <div className="sea-glass mt-10 rounded-3xl p-10 text-center">
+              <p className="text-sm font-semibold text-slate-600">
+                No tools matched &ldquo;{toolQuery}&rdquo;.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => {
+                  setToolQuery('');
+                  setToolFilter('all');
+                }}
+                className="btn-3d-blue mt-3 cursor-pointer rounded-full px-5 py-2 text-xs font-bold text-white"
+              >
+                Show all tools
+              </button>
+            </div>
+          )}
+
+          {/* Frosted Sea-Glass Upgrade Banner */}
+          <Reveal delay={100}>
+            <div className="sea-glass mt-14 rounded-3xl p-7 lg:p-10">
+              <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+                    Need a business version?
+                  </p>
+                  <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0f2540] md:text-3xl">
+                    Free tools are a starting point. We can build the full workflow.
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                    Try the tools, then contact us when you need branded screens, user accounts,
+                    reports, backups, or a custom system for your shop, hotel, office, or event.
+                  </p>
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <a
+                      href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+                        'Hi, I tried a free tool and want a customized business version.',
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-white"
+                    >
+                      Customize a tool
+                      <MessageCircle size={18} />
+                    </a>
+                    <Link
+                      to="/gpos"
+                      className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-[#0f2540] hover:text-blue-700"
+                    >
+                      See GPoS Pro
+                      <ArrowRight size={18} />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-3">
+                  {toolUpgradeOptions.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-2xl border border-white/80 bg-white/55 p-5 backdrop-blur-xs"
+                    >
+                      <h4 className="text-sm font-bold text-[#0f2540]">{item.title}</h4>
+                      <p className="mt-2 text-xs leading-6 text-slate-600">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <CoastalWaveDivider fill="#e2ecf7" accent="#0d9488" className="bg-[#edf3fa]" />
+
+      {/* ──────────────────── ABOUT SECTION ──────────────────── */}
+      <section id="about" className="bg-[#e2ecf7] px-6 py-22">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.92fr_1.08fr] lg:items-center">
+          <Reveal>
+            <div>
+              <span className="sea-glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                About Swag Solutions
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                We build practical systems for local businesses that need work to feel simpler.
+              </h2>
+              <p className="mt-5 text-base leading-8 text-slate-600">
+                Based in <strong className="font-semibold text-[#0f2540]">Dambulla, Sri Lanka</strong>,
+                Swag Solutions builds websites, custom software, GPoS POS systems, Zenta accounting
+                software, and browser tools for businesses across Dambulla, Matale, Sigiriya, Galewela,
+                Habarana, Kandy, and islandwide. The goal is not to make a system look complicated —
+                the goal is to make your business easier to run and grow.
+              </p>
+              <div className="mt-7 grid gap-3">
+                {aboutPoints.map((point) => (
+                  <div
+                    key={point}
+                    className="sea-glass flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700"
+                  >
+                    <CheckCircle2 size={17} className="shrink-0 text-teal-600" />
+                    {point}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <SpotlightCard
+              tilt
+              maxTilt={3}
+              spotlightColor="rgba(59, 130, 246, 0.1)"
+              className="sea-glass rounded-3xl p-7"
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+                Technology we use
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-2 text-sm font-semibold text-[#0f2540] shadow-2xs transition-transform hover:-translate-y-0.5"
+                  >
+                    <Terminal size={14} className="text-blue-600" />
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-white/80 bg-white/60 p-5">
+                  <p className="text-gradient-blue bg-clip-text text-2xl font-black text-transparent">
+                    Custom
+                  </p>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">
+                    Every build can be adjusted to the customer&apos;s workflow.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/80 bg-white/60 p-5">
+                  <p className="text-gradient-emerald bg-clip-text text-2xl font-black text-transparent">
+                    Support
+                  </p>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">
+                    Setup, training, and improvements can continue after launch.
+                  </p>
+                </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </div>
+      </section>
+
+      <CoastalWaveDivider fill="#edf3fa" accent="#f59e0b" className="bg-[#e2ecf7]" />
+
+      {/* ──────────────────── CONTACT SECTION ──────────────────── */}
+      <section id="contact" className="bg-gradient-to-b from-[#edf3fa] to-[#dfe9f4] px-6 py-22">
+        <Reveal>
+          <div className="sea-glass mx-auto max-w-7xl rounded-3xl p-8 md:p-12">
+            <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-xl">
+                <span className="inline-flex rounded-full bg-amber-100/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
+                  Contact
+                </span>
+                <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-4xl">
+                  Ready to build something?
+                </h2>
+                <p className="mt-3 text-base leading-7 text-slate-600">
+                  Send the idea — serving shops and businesses in Dambulla, Central Province, and across Sri Lanka.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
-                  href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${encodeURIComponent('Hi, I tried a free tool and want a customized business version.')}`}
+                  href={`mailto:${CONFIG.contact.email}`}
+                  className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold text-[#0f2540] hover:text-blue-700"
+                >
+                  <Mail size={18} />
+                  {CONFIG.contact.email}
+                </a>
+                <a
+                  href={`tel:${CONFIG.contact.phoneDial}`}
+                  className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white"
+                >
+                  <Phone size={18} />
+                  {CONFIG.contact.phoneDisplay}
+                </a>
+                <a
+                  href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${generalWhatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-5 py-3 font-semibold text-white transition hover:bg-blue-400"
+                  className="btn-3d-emerald btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white"
                 >
-                  Customize a tool
                   <MessageCircle size={18} />
+                  WhatsApp
                 </a>
-                <Link
-                  to="/gpos"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/10 px-5 py-3 font-semibold text-white transition hover:bg-white/15"
-                >
-                  See GPoS Pro
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-3">
-              {toolUpgradeOptions.map((item) => (
-                <div key={item.title} className="rounded-lg border border-white/10 bg-white/10 p-5">
-                  <h4 className="text-base font-bold">{item.title}</h4>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="bg-slate-950 px-6 py-20 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-blue-300">About Swag Solutions</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
-              We build practical systems for local businesses that need work to feel simpler.
-            </h2>
-            <p className="mt-5 text-base leading-8 text-slate-300">
-              Swag Solutions focuses on websites, custom software, POS systems, and browser
-              tools that fit real day-to-day work. The goal is not to make a system look
-              complicated. The goal is to make the business easier to run, easier to explain,
-              and easier to grow.
-            </p>
-            <div className="mt-7 grid gap-3">
-              {aboutPoints.map((point) => (
-                <div key={point} className="flex items-center gap-3 text-sm font-semibold text-slate-200">
-                  <CheckCircle2 size={17} className="shrink-0 text-emerald-300" />
-                  {point}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-lg border border-white/10 bg-white/10 p-6">
-            <p className="text-sm font-bold uppercase tracking-wider text-blue-300">Technology we use</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-slate-950/60 px-4 py-3 text-sm font-semibold text-slate-100"
-                >
-                  <Terminal size={16} className="text-blue-300" />
-                  {tech}
-                </span>
-              ))}
-            </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-white/10 bg-slate-950/60 p-4">
-                <p className="text-2xl font-black text-white">Custom</p>
-                <p className="mt-1 text-sm leading-6 text-slate-300">Every build can be adjusted to the customer&apos;s workflow.</p>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-slate-950/60 p-4">
-                <p className="text-2xl font-black text-white">Support</p>
-                <p className="mt-1 text-sm leading-6 text-slate-300">Setup, training, and improvements can continue after launch.</p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="contact" className="bg-white px-6 py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-lg border border-slate-200 bg-slate-50 p-6 md:flex-row md:items-center md:justify-between md:p-10">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-blue-600">Contact</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950">Ready to build something?</h2>
-            <p className="mt-3 text-slate-600">Send the idea. We will help turn it into a clean, usable product.</p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href={`mailto:${CONFIG.contact.email}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 font-semibold text-slate-800 transition hover:border-blue-300"
-            >
-              <Mail size={18} />
-              {CONFIG.contact.email}
-            </a>
-            <a
-              href={`tel:${CONFIG.contact.phoneDial}`}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-500"
-            >
-              <Phone size={18} />
-              {CONFIG.contact.phoneDisplay}
-            </a>
-            <a
-              href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${generalWhatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400"
-            >
-              <MessageCircle size={18} />
-              WhatsApp
-            </a>
-          </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
