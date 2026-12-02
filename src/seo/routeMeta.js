@@ -29,9 +29,9 @@ export const routeMeta = {
     changefreq: 'monthly',
   },
   '/wedding': {
-    title: 'Custom Digital Wedding Invitation Websites in Dambulla & Sri Lanka | Swag Solutions',
+    title: 'Sinhala Digital Wedding Invitations & Magul Parakkuwa Game | Swag Solutions Sri Lanka',
     description:
-      'Custom digital wedding invitation webpages by Swag Solutions in Dambulla, Sri Lanka. Couple video animation, Interlocking Twin Rings reveal, live countdown, venue map and personalized guest links.',
+      'Custom Sri Lankan digital wedding invitation webpages by Swag Solutions in Dambulla. Traditional Sinhala calligraphy design, playable Magul Parakkuwa wooden puzzle game, couple video animation, live countdown, venue map and personalized guest links.',
     priority: '0.8',
     changefreq: 'monthly',
   },

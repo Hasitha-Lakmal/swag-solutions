@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CONFIG } from '../config';
 import SEO from '../components/SEO';
@@ -8,6 +8,7 @@ import PieceAssemblySection from '../components/PieceAssemblySection';
 import { CoastalWaveDivider } from '../components/CoastalDecor';
 import { Reveal, SpotlightCard } from '../components/InteractiveUI';
 import { useSkyMood } from '../context/useSkyMood';
+import KandyanPeraheraStrip from './wedding/KandyanPeraheraStrip';
 import {
   ArrowRight,
   BarChart3,
@@ -149,10 +150,17 @@ const utilityTools = [
 const allTools = [...businessTools, ...utilityTools];
 
 const weddingHighlights = [
-  'Couple video & photos',
-  'Twin Rings slide reveal',
-  'Personalized guest links',
-  '100% customized to your style',
+  'Animated බුලත් අත & Perahera greeting',
+  'Playable මඟුල් පරක්කුව puzzle game',
+  '4 animated ceremony videos',
+  '100% customized to your theme',
+];
+
+const weddingPreviewMoments = [
+  { id: 'poruwa', label: 'පෝරුව', time: 'පෙ.ව. 10.00', video: 'wedding/poruwa-video.mp4' },
+  { id: 'cake', label: 'පහන & කේක්', time: 'පෙ.ව. 11.15', video: 'wedding/cake-video.mp4' },
+  { id: 'feast', label: 'භෝජනය', time: 'ප.ව. 12.30', video: 'wedding/feast-video.mp4' },
+  { id: 'goingaway', label: 'පිටත්ව යාම', time: 'ප.ව. 3.30', video: 'wedding/goingaway-video.mp4' },
 ];
 
 const gposFeatures = [
@@ -269,7 +277,16 @@ function ToolCard({ tool }) {
   );
 }
 
-function PreviewCountdown({ bgClass = 'bg-slate-950' }) {
+const homeWeddingMandalas = [
+  { left: '4%', size: 46, opacity: 0.22, dur: '26s', delay: '-3s', sway: '14px' },
+  { left: '88%', size: 54, opacity: 0.2, dur: '30s', delay: '-11s', sway: '-16px' },
+  { left: '48%', size: 28, opacity: 0.16, dur: '22s', delay: '-7s', sway: '10px' },
+  { left: '16%', size: 26, opacity: 0.18, dur: '24s', delay: '-16s', sway: '12px' },
+  { left: '72%', size: 36, opacity: 0.19, dur: '28s', delay: '-19s', sway: '-12px' },
+  { left: '94%', size: 24, opacity: 0.2, dur: '20s', delay: '-5s', sway: '-10px' },
+];
+
+function HomeSinhalaCountdown() {
   const [t, setT] = useState({ d: '42', h: '14', m: '30', s: '00' });
 
   useEffect(() => {
@@ -285,28 +302,102 @@ function PreviewCountdown({ bgClass = 'bg-slate-950' }) {
         s: pad(Math.floor((dist / 1000) % 60)),
       });
     };
-    tick();
+    const initId = setTimeout(tick, 0);
     const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(initId);
+      clearInterval(id);
+    };
   }, []);
 
   return (
-    <div className={`grid grid-cols-4 gap-1 border-t border-[#d4c090]/15 ${bgClass} px-4 py-4 text-[#fffef7]`}>
+    <div
+      className="relative z-10 mt-5 inline-grid grid-cols-4 gap-2 sm:gap-2.5"
+      style={{ fontFamily: "'Noto Serif Sinhala', serif" }}
+    >
       {[
-        ['d', 'Days'],
-        ['h', 'Hours'],
-        ['m', 'Min'],
-        ['s', 'Sec'],
+        ['d', 'දින'],
+        ['h', 'පැය'],
+        ['m', 'මිනිත්තු'],
+        ['s', 'තත්පර'],
       ].map(([k, label]) => (
-        <div key={label}>
-          <span className="block font-serif text-xl font-bold leading-none text-white tabular-nums">
+        <div
+          key={label}
+          className="min-w-[60px] rounded-2xl border border-[#c59b38]/45 bg-white/70 px-3 py-2 text-center shadow-2xs backdrop-blur-xs sm:min-w-[68px]"
+        >
+          <span
+            className="block text-xl font-extrabold leading-none text-[#5c1a1b] tabular-nums sm:text-2xl"
+            style={{ fontFamily: "'Abhaya Libre', 'Noto Serif Sinhala', serif" }}
+          >
             {t[k]}
           </span>
-          <span className="mt-1 block text-[8px] uppercase tracking-wider text-[#e8d5a3]">
+          <span className="mt-1 block text-[10px] font-bold text-[#9a6b16]">
             {label}
           </span>
         </div>
       ))}
+    </div>
+  );
+}
+
+function HomeWeddingMandalas() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {homeWeddingMandalas.map((m, idx) => (
+        <div
+          key={idx}
+          className="home-mandala-fall absolute -top-16"
+          style={{
+            left: m.left,
+            width: m.size,
+            height: m.size,
+            opacity: m.opacity,
+            animationDuration: m.dur,
+            animationDelay: m.delay,
+            '--home-sway': m.sway,
+          }}
+        >
+          <svg viewBox="0 0 80 80" fill="none" className="h-full w-full">
+            <circle cx="40" cy="40" r="35" stroke="#b88923" strokeWidth="1.2" strokeDasharray="3 3" />
+            <circle cx="40" cy="40" r="26" stroke="#9a6b16" strokeWidth="1" />
+            {Array.from({ length: 12 }).map((_, i) => (
+              <path
+                key={i}
+                d="M40 8 Q45 20 40 28 Q35 20 40 8 Z"
+                fill="#dfb758"
+                fillOpacity="0.34"
+                stroke="#9a6b16"
+                strokeWidth="0.9"
+                transform={`rotate(${i * 30} 40 40)`}
+              />
+            ))}
+            {Array.from({ length: 8 }).map((_, i) => (
+              <path
+                key={`c-${i}`}
+                d="M40 24 Q43 32 40 37 Q37 32 40 24 Z"
+                fill="#7c1d20"
+                fillOpacity="0.4"
+                transform={`rotate(${i * 45} 40 40)`}
+              />
+            ))}
+            <circle cx="40" cy="40" r="4.2" fill="#c59b38" />
+          </svg>
+        </div>
+      ))}
+      <style>{`
+        @keyframes homeMandalaFall {
+          0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+          33% { transform: translate3d(var(--home-sway), 260px, 0) rotate(140deg); }
+          66% { transform: translate3d(calc(var(--home-sway) * -0.7), 520px, 0) rotate(280deg); }
+          100% { transform: translate3d(0, 820px, 0) rotate(420deg); }
+        }
+        .home-mandala-fall {
+          animation-name: homeMandalaFall;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          will-change: transform;
+        }
+      `}</style>
     </div>
   );
 }
@@ -436,6 +527,14 @@ export default function Home() {
   const [toolFilter, setToolFilter] = useState('all');
   const [toolQuery, setToolQuery] = useState('');
   const [activeGposIdx, setActiveGposIdx] = useState(0);
+  const [activeWeddingIdx, setActiveWeddingIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      setActiveWeddingIdx((idx) => (idx + 1) % weddingPreviewMoments.length);
+    }, 5500);
+    return () => clearTimeout(id);
+  }, [activeWeddingIdx]);
 
   const weddingMessage = encodeURIComponent('Hi, I want to request a custom wedding invitation webpage.');
   const generalWhatsappMessage = encodeURIComponent('Hi, I want to know more about Swag Solutions.');
@@ -745,14 +844,17 @@ export default function Home() {
         </div>
       </section>
 
-      <CoastalWaveDivider fill="#f1ecee" accent="#f59e0b" className="bg-[#e2ecf7]" />
+      <CoastalWaveDivider fill="#f4ede2" accent="#f59e0b" className="bg-[#e2ecf7]" />
 
-      {/* ──────────────────── WEDDING CARDS (CLEAN COASTAL + COUPLE VIDEO PREVIEW) ──────────────────── */}
+      {/* ──────────────────── WEDDING CARDS (OPEN HERITAGE + ANIMATED MANDALAS & PERAHERA) ──────────────────── */}
       <section
         id="wedding"
-        className="relative bg-gradient-to-b from-[#f1ecee] via-[#eff1f6] to-[#edf2f8] px-6 py-22"
+        className="relative overflow-hidden bg-gradient-to-b from-[#f4ede2] via-[#f1edf4] to-[#edf2f8] px-6 pb-16 pt-22"
       >
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
+        {/* Gently Falling Spinning Kandyan Lotus Mandala Blossoms */}
+        <HomeWeddingMandalas />
+
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.02fr_.98fr] lg:items-center">
           <Reveal>
             <div className="max-w-xl">
               <div className="sea-glass mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-rose-600">
@@ -763,14 +865,18 @@ export default function Home() {
                 A private wedding page, crafted just for your story.
               </h2>
               <p className="mt-5 text-base leading-8 text-slate-600">
-                Share one clean link with family and friends via WhatsApp or SMS — complete with
-                your couple video animation, live countdown, venue map, and personalized guest names.
+                Share one unforgettable Sri Lankan digital invitation link via WhatsApp or SMS —
+                opening with an animated <span className="font-semibold text-[#5c1a1b]">බුලත් අත</span>{' '}
+                welcome &amp; Perahera procession, a playable{' '}
+                <span className="font-semibold text-[#5c1a1b]">මඟුල් පරක්කුව</span> wooden puzzle,
+                animated ceremony moments, venue map, and personalized guest links.
               </p>
 
               {/* Clear Sample Note */}
               <div className="sea-glass mt-6 rounded-2xl px-5 py-4 text-sm leading-6 text-slate-700">
-                <span className="font-bold text-[#0f2540]">Just a sample —</span> every color,
-                layout, video, photo, and wording is customized completely around your wedding.
+                <span className="font-bold text-[#0f2540]">Just a sample —</span> every theme,
+                language (Sinhala, English or Tamil), ceremony video, photo, and interactive detail
+                is 100% customized around your big day.
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -790,7 +896,7 @@ export default function Home() {
                   to="/wedding"
                   className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white"
                 >
-                  View Live Sample
+                  Open Interactive Sample
                   <ArrowRight size={16} />
                 </Link>
                 <a
@@ -806,52 +912,132 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Clean Floating Mobile Frame Playing the Couple Video Animation */}
+          {/* Open, Frameless Royal Ceremony Showcase Floating Directly on the Page */}
           <Reveal delay={120}>
-            <div className="flex justify-center">
-              <SpotlightCard
-                tilt
-                maxTilt={5}
-                spotlightColor="rgba(223, 183, 108, 0.2)"
-                className="sea-glass w-full max-w-[320px] rounded-[36px] p-3"
+            <div className="relative flex flex-col items-center text-center lg:mt-8">
+              {/* Soft Rotating Golden Mandala Halo Behind the Video */}
+              <svg
+                viewBox="0 0 360 360"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 opacity-[0.16] sm:h-[420px] sm:w-[420px]"
+                style={{ animation: 'spin 85s linear infinite' }}
               >
-                <div className="overflow-hidden rounded-[28px] border border-[#dfb76c]/45 bg-[#fffef9] text-center shadow-xl">
-                  {/* Live Couple Video Animation */}
-                  <div className="relative h-64 overflow-hidden bg-[#0f2540]">
-                    <video
-                      src={assetUrl('wedding/couple-video.mp4')}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="h-full w-full object-cover"
-                      style={{ objectPosition: 'center 25%' }}
+                <circle cx="180" cy="180" r="168" stroke="#b88923" strokeWidth="1.2" strokeDasharray="4 4" />
+                <circle cx="180" cy="180" r="146" stroke="#9a6b16" strokeWidth="1.2" />
+                {Array.from({ length: 16 }).map((_, i) => (
+                  <path
+                    key={i}
+                    d="M180 26 Q192 52 180 72 Q168 52 180 26 Z"
+                    fill="#dfb758"
+                    fillOpacity="0.22"
+                    stroke="#9a6b16"
+                    strokeWidth="1"
+                    transform={`rotate(${i * 22.5} 180 180)`}
+                  />
+                ))}
+              </svg>
+
+              {/* Floating Sinhala Calligraphy Title */}
+              <div className="relative z-10 mb-3">
+                <p
+                  className="text-xs font-bold tracking-[0.2em] text-[#9a6b16]"
+                  style={{ fontFamily: "'Noto Serif Sinhala', serif" }}
+                >
+                  ~ ශ්‍රී සුබ මංගල ආරාධනාව ~
+                </p>
+                <p
+                  className="mt-0.5 text-3xl font-extrabold leading-tight text-[#5c1a1b] sm:text-4xl"
+                  style={{ fontFamily: "'Abhaya Libre', 'Noto Serif Sinhala', serif" }}
+                >
+                  සචිනි <span className="text-2xl text-[#b88923]">සහ</span> තරිඳු
+                </p>
+              </div>
+
+              {/* Open Full 16:9 Golden-Rimmed Ceremony Video (No Outer Phone Box) */}
+              <div
+                className="relative z-10 w-full max-w-[500px] overflow-hidden rounded-[22px] p-[4px] shadow-[0_24px_60px_-18px_rgba(92,26,27,0.34)]"
+                style={{
+                  background:
+                    'linear-gradient(145deg, #e7c873 0%, #a97c1e 50%, #f3d789 100%)',
+                }}
+              >
+                <div className="relative aspect-video overflow-hidden rounded-[18px] bg-[#2a0c0d]">
+                  {/* All 4 Ceremony Videos Mounted & Crossfaded Smoothly (Zero Blink/Cut) */}
+                  {weddingPreviewMoments.map((m, idx) => {
+                    const isActive = idx === activeWeddingIdx;
+                    return (
+                      <video
+                        key={m.id}
+                        src={assetUrl(m.video)}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
+                          isActive ? 'z-10 scale-100 opacity-100' : 'z-0 scale-[1.03] opacity-0'
+                        }`}
+                      />
+                    );
+                  })}
+                  <span
+                    className="pointer-events-none absolute left-3 top-2.5 z-20 rounded-full border border-[#f3d27a]/65 bg-[#5c1a1b]/85 px-3 py-0.5 text-[11px] font-bold text-[#fef3c7] backdrop-blur-xs transition-all duration-500"
+                    style={{ fontFamily: "'Noto Serif Sinhala', serif" }}
+                  >
+                    {weddingPreviewMoments[activeWeddingIdx].label} ·{' '}
+                    {weddingPreviewMoments[activeWeddingIdx].time}
+                  </span>
+                  {/* Subtle Golden Auto-Advance Progress Hairline */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[3px] bg-black/25"
+                  >
+                    <div
+                      key={activeWeddingIdx}
+                      className="h-full bg-gradient-to-r from-[#dfb758] via-[#fef08a] to-[#c59b38]"
+                      style={{ animation: 'weddingProgressFill 5.5s linear forwards' }}
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#fffef9] via-transparent to-[#0f2540]/30" />
-                    <span className="absolute right-3 top-3 rounded-full bg-black/35 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-[#f3e1b9] backdrop-blur-xs">
-                      Sample
-                    </span>
                   </div>
-
-                  {/* Minimal Couple Typography */}
-                  <div className="px-5 pb-5 pt-2">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#c9a84c]">
-                      The wedding of
-                    </p>
-                    <p className="mt-1.5 font-serif text-3xl italic leading-tight text-[#0f2540]">
-                      Sachini &amp; Tharindu
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-slate-500">
-                      15 November · Sigiriya, Sri Lanka
-                    </p>
-                  </div>
-
-                  {/* Live Ticking Countdown */}
-                  <PreviewCountdown bgClass="bg-[#0f2540]" />
                 </div>
-              </SpotlightCard>
+              </div>
+              <style>{`
+                @keyframes weddingProgressFill {
+                  from { width: 0%; }
+                  to { width: 100%; }
+                }
+              `}</style>
+
+              {/* Clean Floating 4-Event Switcher Pills */}
+              <div
+                className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-2"
+                style={{ fontFamily: "'Noto Serif Sinhala', serif" }}
+              >
+                {weddingPreviewMoments.map((m, idx) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setActiveWeddingIdx(idx)}
+                    className={`cursor-pointer rounded-full border px-3.5 py-1 text-xs font-bold transition-all ${
+                      activeWeddingIdx === idx
+                        ? 'border-[#5c1a1b] bg-[#5c1a1b] text-[#fef3c7] shadow-sm'
+                        : 'border-[#c59b38]/55 bg-white/80 text-[#5c1a1b] backdrop-blur-xs hover:bg-[#f3e1b9]'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Airy Sinhala Countdown Filling the Space Gracefully Above the Perahera */}
+              <HomeSinhalaCountdown />
             </div>
           </Reveal>
+        </div>
+
+        {/* Full-Width Frameless Animated Sri Lankan Perahera Marching Across the Section */}
+        <div className="relative z-10 mx-auto mt-6 max-w-6xl">
+          <KandyanPeraheraStrip variant="parchment" />
         </div>
       </section>
 

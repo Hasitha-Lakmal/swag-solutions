@@ -17,9 +17,11 @@ export function CelebrationBurstCanvas({ burstTick, theme = 'classic' }) {
     const cy = height * 0.45;
 
     const palette =
-      theme === 'navy'
-        ? ['#dfb76c', '#fef08a', '#f8fafc', '#fda4af', '#93c5fd']
-        : ['#c9a84c', '#fef3c7', '#86efac', '#fda4af', '#ffffff'];
+      theme === 'sinhala'
+        ? ['#c59b38', '#fef08a', '#f7dfa0', '#b91c1c', '#fffbeb']
+        : theme === 'navy'
+          ? ['#dfb76c', '#fef08a', '#f8fafc', '#fda4af', '#93c5fd']
+          : ['#c9a84c', '#fef3c7', '#86efac', '#fda4af', '#ffffff'];
 
     const next = Array.from({ length: 68 }, () => {
       const angle = Math.random() * Math.PI * 2;
