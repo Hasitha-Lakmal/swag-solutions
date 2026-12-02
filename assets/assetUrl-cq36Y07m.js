@@ -1,0 +1,1 @@
+function e(e){let t=e.replace(/^\/+/,``);return`${`/`.replace(/\/?$/,`/`)}${t}`}export{e as t};
