@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>කණ්ඩලම අලි Alert</title>
+<meta name="description" content="අලි දැක්කොත් එක tap එකකින් report කරන්න. අලි ඉන්න තැන් ගමේ හැමෝටම map එකේ පේනවා.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1b1b">
+<link rel="manifest" href="/ali/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/ali/icon-192.png">
+<link rel="apple-touch-icon" href="/ali/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="අලි Alert">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🐘 කණ්ඩලම අලි Alert">
+<meta property="og:description" content="අලි දැක්කොත් එක tap එකකින් report කරන්න. අලි ඉන්න තැන් ගමේ හැමෝටම map එකේ පේනවා.">
+<meta property="og:url" content="https://swagsolutions.lk/ali/">
+<meta property="og:image" content="https://swagsolutions.lk/ali/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; font-family: "Noto Sans Sinhala", "Iskoola Pota", system-ui, sans-serif; background: #111; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  header { background: #1b1b1b; color: #fff; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+  header .t { flex: 1; min-width: 0; }
+  header h1 { font-size: 17px; margin: 0; }
+  #near { font-size: 12.5px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #near.danger { color: #ff6b6b; font-weight: 700; }
+  #near.warn { color: #ffb300; }
+  .hbtn { background: #2c2c2c; border: 0; color: #fff; font-size: 15px; border-radius: 10px; padding: 8px 10px; font-family: inherit; }
+  #map { flex: 1; }
+  #bar { background: #1b1b1b; padding: 10px 12px 12px; }
+  #reportBtn { width: 100%; padding: 17px; font-size: 22px; font-weight: 700; border: 0; border-radius: 14px; background: #d32f2f; color: #fff; font-family: inherit; }
+  #reportBtn:active { transform: scale(.98); }
+  #reportBtn:disabled { background: #666; }
+  #status { color: #ccc; text-align: center; font-size: 13px; margin-top: 7px; min-height: 18px; }
+
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 18px 18px 0 0; padding: 14px 14px 16px; box-shadow: 0 -6px 24px rgba(0,0,0,.35); transform: translateY(110%); transition: transform .25s; z-index: 1000; max-height: 82%; overflow-y: auto; }
+  .sheet.open { transform: translateY(0); }
+  .sheet h2 { margin: 0 0 4px; font-size: 18px; }
+  .sheet p.hint { margin: 0 0 10px; color: #666; font-size: 13px; }
+  .lbl { font-size: 13px; color: #444; margin: 6px 0 5px; font-weight: 600; }
+  .opts { display: grid; gap: 7px; margin-bottom: 8px; }
+  .opts.c3 { grid-template-columns: repeat(3, 1fr); }
+  .opts.c2 { grid-template-columns: repeat(2, 1fr); }
+  .opts button { padding: 12px 4px; font-size: 15px; border: 2px solid #ddd; border-radius: 10px; background: #fafafa; font-family: inherit; }
+  .opts button.sel { border-color: #d32f2f; background: #fdecea; font-weight: 700; }
+  .sheet input { width: 100%; padding: 11px; font-size: 15px; border: 1px solid #ccc; border-radius: 10px; margin-bottom: 9px; font-family: inherit; }
+  .sheet input.err { border-color: #d32f2f; background: #fff5f5; }
+  .row { display: flex; gap: 8px; margin-top: 4px; }
+  .row button { flex: 1; padding: 14px; font-size: 17px; border: 0; border-radius: 12px; font-family: inherit; }
+  .cancel { background: #eee; }
+  .primary { background: #d32f2f; color: #fff; font-weight: 700; }
+  .primary:disabled { background: #999; }
+
+  .ele-icon { font-size: 30px; line-height: 30px; text-align: center; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  .ele-icon.fresh { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { transform: scale(1.25); } }
+  .home-icon { font-size: 24px; line-height: 24px; text-align: center; }
+  .arrow { color: #ff9800; font-size: 22px; line-height: 22px; text-align: center; text-shadow: 0 0 3px #000; }
+  .popup { font-size: 14px; min-width: 190px; }
+  .popup b { font-size: 15px; }
+  .popup .meta { color: #555; margin: 3px 0; }
+  .popup button { display: block; width: 100%; margin-top: 6px; padding: 9px; border: 0; border-radius: 8px; font-size: 14px; font-family: inherit; }
+  .popup .still { background: #fff3e0; }
+  .popup .gone { background: #e8f5e9; font-weight: 700; }
+  .demo { background: #ffb300; color: #000; text-align: center; font-size: 12px; padding: 3px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="demoBanner" class="demo" hidden>DEMO MODE — data save වෙන්නේ මේ phone එකේ විතරයි</div>
+  <header>
+    <div class="t">
+      <h1>🐘 කණ්ඩලම අලි Alert</h1>
+      <div id="near">Load වෙනවා...</div>
+    </div>
+    <button class="hbtn" id="homeBtn" title="මගේ ගෙදර">🏠</button>
+    <button class="hbtn" id="refreshBtn" title="Refresh">⟳</button>
+  </header>
+  <div id="map"></div>
+  <div id="bar">
+    <button id="reportBtn">🐘 අලි දැක්කා!</button>
+    <div id="status"></div>
+  </div>
+</div>
+
+<!-- report sheet -->
+<div id="sheet" class="sheet">
+  <h2>අලි ඉන්න තැන</h2>
+  <p class="hint">රතු pin එක ඇදලා හරි, map එකේ tap කරලා හරි හරියටම තැනට දාන්න.</p>
+  <div class="lbl">අලි කීයක්ද?</div>
+  <div class="opts c3" id="countOpts">
+    <button data-v="1" class="sel">🐘 තනි</button>
+    <button data-v="3">🐘🐘 2–5</button>
+    <button data-v="10">රංචුවක්</button>
+  </div>
+  <div class="lbl">මොකද වෙන්නේ? (tap එකක් විතරයි)</div>
+  <div class="opts c2" id="typeOpts">
+    <button data-v="road">🛣️ පාර හරස් කරනවා</button>
+    <button data-v="crop">🌾 වගාවට ඇවිත්</button>
+    <button data-v="home">🏠 ගෙදරක් ළඟ</button>
+    <button data-v="forest">🌳 කැලේ අද්දර</button>
+  </div>
+  <input id="name" maxlength="40" placeholder="ඔයාගේ නම (අනිවාර්යයි)">
+  <input id="note" maxlength="200" placeholder="වැඩි විස්තර (අවශ්‍ය නම් විතරක්)">
+  <div class="row">
+    <button class="cancel" id="cancelBtn">අවලංගු</button>
+    <button class="primary" id="sendBtn">යවන්න</button>
+  </div>
+</div>
+
+<!-- home sheet -->
+<div id="homeSheet" class="sheet">
+  <h2>🏠 මගේ ගෙදර</h2>
+  <p class="hint">ගෙදර location එක save කළාම ළඟම ඉන්න අලියා කොච්චර දුරින්ද කියලා උඩින්ම පෙන්නනවා. මේක save වෙන්නේ ඔයාගේ phone එකේ විතරයි.</p>
+  <div class="row">
+    <button class="primary" id="homeGpsBtn">📡 මම දැන් ගෙදර ඉන්නේ</button>
+  </div>
+  <div class="row">
+    <button class="cancel" id="homePinBtn">📍 Map එකේ pin එකෙන් දාන්න</button>
+  </div>
+  <div class="row">
+    <button class="cancel" id="homeClearBtn">මකන්න</button>
+    <button class="cancel" id="homeCloseBtn">වහන්න</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---------------- config ----------------
+  // Apps Script web app /exec link (the backend). Leave as-is to run in DEMO mode.
+  var API_URL = 'PASTE_APPS_SCRIPT_EXEC_URL_HERE';
+  var HOME_CENTER = [7.8735, 80.6950];     // කණ්ඩලම — adjust if needed
+  var EXPIRE_MS = 3 * 3600 * 1000;
+  var FRESH_MS = 30 * 60 * 1000;
+  var REFRESH_MS = 60 * 1000;
+  var PATH_KM = 1.5, PATH_MS = 2 * 3600 * 1000; // link reports into a path
+  var TYPES = { road: '🛣️ පාර හරස් කරනවා', crop: '🌾 වගාවට ඇවිත්', home: '🏠 ගෙදරක් ළඟ', forest: '🌳 කැලේ අද්දර', other: '' };
+
+  var isLive = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL);
+  if (!isLive) document.getElementById('demoBanner').hidden = false;
+
+  // ---------------- local storage (safe) ----------------
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  var token = lsGet('ali_dev');
+  if (!token) {
+    var a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    token = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    lsSet('ali_dev', token);
+  }
+  var home = null;
+  try { home = JSON.parse(lsGet('ali_home') || 'null'); } catch (e) {}
+
+  // ---------------- backend: Apps Script or local demo ----------------
+  // Reads use GET, writes use POST with text/plain (no CORS preflight for Apps Script).
+  function call(action, data, ok, fail) {
+    var req = action === 'list'
+      ? fetch(API_URL + '?action=list&token=' + encodeURIComponent(token), { cache: 'no-store' })
+      : fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                         body: JSON.stringify({ action: action, data: data }) });
+    req.then(function (res) {
+      if (!res.ok) throw new Error('Server error (' + res.status + ')');
+      return res.json();
+    }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || 'Error');
+      ok(j.data);
+    }).catch(function (e) {
+      fail(e && e.message === 'Failed to fetch' ? new Error('Internet connection එක බලන්න') : e);
+    });
+  }
+  var demo = {
+    load: function () { try { return JSON.parse(lsGet('ali_demo') || '[]'); } catch (e) { return []; } },
+    save: function (l) { lsSet('ali_demo', JSON.stringify(l)); },
+    list: function () {
+      var cut = Date.now() - EXPIRE_MS;
+      return demo.load().filter(function (r) { return r.status === 'active' && r.seen >= cut; })
+        .map(function (r) { var o = JSON.parse(JSON.stringify(r)); o.mine = r.dev === token; return o; });
+    }
+  };
+  var api = {
+    list: function (ok, fail) {
+      if (isLive) return call('list', null, ok, fail);
+      ok(demo.list());
+    },
+    submit: function (r, ok, fail) {
+      if (isLive) return call('submit', r, ok, fail);
+      var l = demo.load(), now = Date.now();
+      l.push({ id: String(now), t: now, seen: now, lat: r.lat, lng: r.lng, count: r.count, type: r.type,
+               note: r.note, name: r.name, confirms: 0, dev: token, status: 'active' });
+      demo.save(l); ok(demo.list());
+    },
+    remove: function (id, ok, fail) {
+      if (isLive) return call('remove', { id: id, token: token }, ok, fail);
+      var l = demo.load();
+      l.forEach(function (r) { if (r.id === id && r.dev === token) r.status = 'removed'; });
+      demo.save(l); ok(demo.list());
+    },
+    confirm: function (id, ok, fail) {
+      if (isLive) return call('confirm', { id: id, token: token, name: nameInput.value }, ok, fail);
+      var l = demo.load();
+      l.forEach(function (r) { if (r.id === id) { r.seen = Date.now(); r.confirms++; } });
+      demo.save(l); ok(demo.list());
+    }
+  };
+
+  // ---------------- map ----------------
+  var map = L.map('map').setView(home ? [home.lat, home.lng] : HOME_CENTER, 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  var reportLayer = L.layerGroup().addTo(map);
+  var pathLayer = L.layerGroup().addTo(map);
+  var homeMarker = null, pending = null, pendingMode = null;
+  var reports = [];
+
+  // ---------------- utils ----------------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ago(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'දැන්ම';
+    if (m < 60) return 'මිනිත්තු ' + m + 'කට කලින්';
+    return 'පැය ' + Math.floor(m / 60) + (m % 60 ? ' මි. ' + (m % 60) : '') + 'කට කලින්';
+  }
+  function countLabel(n) { return n >= 10 ? '🐘🐘🐘 අලි රංචුවක්' : n > 1 ? '🐘🐘 අලි 2–5ක්' : '🐘 තනි අලියෙක්'; }
+  function rad(d) { return d * Math.PI / 180; }
+  function distKm(a, b) {
+    var dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
+  function bearing(a, b) {
+    var y = Math.sin(rad(b.lng - a.lng)) * Math.cos(rad(b.lat));
+    var x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lng - a.lng));
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+  function fmtKm(km) { return km < 1 ? 'මීටර් ' + Math.round(km * 1000 / 10) * 10 : 'කි.මී. ' + km.toFixed(1); }
+  function status(msg) { document.getElementById('status').textContent = msg || ''; }
+  function fail(prefix) { return function (e) { status('❌ ' + prefix + (e && e.message ? e.message : e)); }; }
+
+  // ---------------- render ----------------
+  function render(list) {
+    reports = list || [];
+    reportLayer.clearLayers();
+    pathLayer.clearLayers();
+
+    reports.forEach(function (r) {
+      var fresh = Date.now() - r.seen < FRESH_MS;
+      var icon = L.divIcon({ className: '', html: '<div class="ele-icon' + (fresh ? ' fresh' : '') + '">🐘</div>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      var html = '<div class="popup"><b>' + countLabel(r.count) + '</b>' +
+        (TYPES[r.type] ? '<div>' + TYPES[r.type] + '</div>' : '') +
+        '<div class="meta">🕒 ' + ago(r.t) + (r.seen - r.t > 60000 ? ' · අන්තිමට දැක්කේ ' + ago(r.seen) : '') + '</div>' +
+        '<div class="meta">👤 ' + esc(r.name) + (r.confirms ? ' · 👀 ' + r.confirms + ' දෙනෙක් තහවුරු කළා' : '') + '</div>' +
+        (r.note ? '<div class="meta">📝 ' + esc(r.note) + '</div>' : '') +
+        (home ? '<div class="meta">🏠 ගෙදර ඉඳන් ' + fmtKm(distKm(home, r)) + '</div>' : '') +
+        (r.mine
+          ? '<button class="gone" data-act="remove" data-id="' + esc(r.id) + '">✅ අලියා ගිහින් — ඉවත් කරන්න</button>'
+          : '<button class="still" data-act="confirm" data-id="' + esc(r.id) + '">👀 තවම එතන ඉන්නවා</button>') +
+        '<a href="https://maps.google.com/?q=' + r.lat + ',' + r.lng + '" target="_blank" style="display:block;margin-top:6px">Google Maps එකේ බලන්න</a></div>';
+      L.marker([r.lat, r.lng], { icon: icon, zIndexOffset: fresh ? 1000 : 0 }).addTo(reportLayer).bindPopup(html);
+    });
+
+    drawPaths();
+    updateNear();
+  }
+
+  // Link each report to the latest earlier report close by → movement path with arrows
+  function drawPaths() {
+    var asc = reports.slice().sort(function (a, b) { return a.t - b.t; });
+    var used = {};
+    for (var i = 1; i < asc.length; i++) {
+      for (var j = i - 1; j >= 0; j--) {
+        var a = asc[j], b = asc[i];
+        if (b.t - a.t > PATH_MS) break;
+        if (used[a.id]) continue;
+        if (distKm(a, b) <= PATH_KM && distKm(a, b) > 0.03) {
+          used[a.id] = true;
+          L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color: '#ff9800', weight: 4, opacity: .85, dashArray: '8 8' }).addTo(pathLayer);
+          var mid = [(a.lat + b.lat) / 2, (a.lng + b.lng) / 2];
+          var deg = bearing(a, b) - 90;   // ➤ points east by default
+          L.marker(mid, { interactive: false, icon: L.divIcon({ className: '', html: '<div class="arrow" style="transform:rotate(' + deg + 'deg)">➤</div>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(pathLayer);
+          break;
+        }
+      }
+    }
+  }
+
+  function updateNear() {
+    var el = document.getElementById('near');
+    el.className = '';
+    if (!reports.length) { el.textContent = '✅ පසුගිය පැය 3ට අලි report නැහැ'; return; }
+    if (!home) { el.textContent = 'Active report ' + reports.length + ' · 🏠 ගෙදර දාන්න'; return; }
+    var best = Infinity;
+    reports.forEach(function (r) { best = Math.min(best, distKm(home, r)); });
+    el.textContent = '⚠️ ළඟම අලියා ගෙදර ඉඳන් ' + fmtKm(best) + ' · report ' + reports.length;
+    el.className = best < 1 ? 'danger' : best < 2 ? 'warn' : '';
+  }
+
+  function drawHome() {
+    if (homeMarker) { map.removeLayer(homeMarker); homeMarker = null; }
+    if (home) {
+      homeMarker = L.marker([home.lat, home.lng], { interactive: false,
+        icon: L.divIcon({ className: '', html: '<div class="home-icon">🏠</div>', iconSize: [24, 24], iconAnchor: [12, 12] }) }).addTo(map);
+    }
+  }
+
+  function refresh() { api.list(render, fail('Load වුණේ නැහැ: ')); }
+
+  // ---------------- popup buttons ----------------
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-act]');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    b.disabled = true;
+    if (b.getAttribute('data-act') === 'remove') {
+      if (!confirm('අලියා එතනින් ගිහින්ද? Report එක ඉවත් කරන්නද?')) { b.disabled = false; return; }
+      api.remove(id, function (l) { map.closePopup(); render(l); status('✅ Report එක ඉවත් කළා. ස්තූතියි!'); }, function (err) { b.disabled = false; fail('')(err); });
+    } else {
+      api.confirm(id, function (l) { map.closePopup(); render(l); status('👀 තහවුරු කළා. ස්තූතියි!'); }, function (err) { b.disabled = false; fail('')(err); });
+    }
+  });
+
+  // ---------------- report flow ----------------
+  var sheet = document.getElementById('sheet');
+  var homeSheet = document.getElementById('homeSheet');
+  var reportBtn = document.getElementById('reportBtn');
+  var nameInput = document.getElementById('name');
+  var noteInput = document.getElementById('note');
+  var sel = { count: 1, type: 'other' }, gpsAcc = 0;
+  nameInput.value = lsGet('ali_name') || '';
+
+  function placePending(latlng, mode) {
+    if (pending) map.removeLayer(pending);
+    pendingMode = mode;
+    pending = L.marker(latlng, { draggable: true }).addTo(map);
+    map.setView(latlng, 16);
+  }
+  function clearPending() { if (pending) { map.removeLayer(pending); pending = null; pendingMode = null; } }
+  function closeSheet() { sheet.classList.remove('open'); clearPending(); reportBtn.disabled = false; }
+
+  function withGps(ok, bad) {
+    if (!navigator.geolocation) return bad();
+    navigator.geolocation.getCurrentPosition(ok, bad, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  }
+
+  reportBtn.addEventListener('click', function () {
+    reportBtn.disabled = true;
+    status('📡 Location එක හොයනවා...');
+    withGps(function (pos) {
+      gpsAcc = pos.coords.accuracy; status('');
+      placePending([pos.coords.latitude, pos.coords.longitude], 'report'); sheet.classList.add('open');
+    }, function () {
+      gpsAcc = 0; status('GPS ලැබුණේ නැහැ — pin එක හරි තැනට ඇදලා දාන්න');
+      placePending(map.getCenter(), 'report'); sheet.classList.add('open');
+    });
+  });
+
+  map.on('click', function (e) { if (pending) { pending.setLatLng(e.latlng); if (pendingMode === 'report') gpsAcc = 0; } });
+
+  function bindOpts(boxId, key, toggle) {
+    var btns = document.querySelectorAll('#' + boxId + ' button');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        var was = b.classList.contains('sel');
+        Array.prototype.forEach.call(btns, function (x) { x.classList.remove('sel'); });
+        if (toggle && was) { sel[key] = 'other'; return; }
+        b.classList.add('sel');
+        sel[key] = key === 'count' ? parseInt(v, 10) : v;
+      });
+    });
+  }
+  bindOpts('countOpts', 'count', false);
+  bindOpts('typeOpts', 'type', true);
+
+  document.getElementById('cancelBtn').addEventListener('click', function () { closeSheet(); status(''); });
+
+  document.getElementById('sendBtn').addEventListener('click', function () {
+    if (!pending) return;
+    var name = nameInput.value.trim();
+    if (!name) { nameInput.classList.add('err'); nameInput.focus(); return; }
+    nameInput.classList.remove('err');
+    lsSet('ali_name', name);
+    var send = this; send.disabled = true; send.textContent = 'යවනවා...';
+    var p = pending.getLatLng();
+    api.submit({ token: token, lat: p.lat, lng: p.lng, accuracy: gpsAcc, count: sel.count, type: sel.type, note: noteInput.value, name: name },
+      function (list) {
+        send.disabled = false; send.textContent = 'යවන්න';
+        noteInput.value = '';
+        closeSheet(); render(list);
+        status('✅ Report එක යැව්වා. පරිස්සමෙන් ඉන්න! අලියා ගියාම ඔයාගේ 🐘 එක tap කරලා ඉවත් කරන්න.');
+      },
+      function (e) { send.disabled = false; send.textContent = 'යවන්න'; status('❌ ' + (e && e.message ? e.message : e)); });
+  });
+
+  // ---------------- home flow ----------------
+  function saveHome(ll) {
+    home = { lat: ll.lat, lng: ll.lng };
+    lsSet('ali_home', JSON.stringify(home));
+    drawHome(); render(reports);
+    status('🏠 ගෙදර save කළා');
+  }
+  var homePinBtn = document.getElementById('homePinBtn');
+  document.getElementById('homeBtn').addEventListener('click', function () {
+    closeSheet();
+    homePinBtn.textContent = '📍 Map එකේ pin එකෙන් දාන්න';
+    homeSheet.classList.add('open');
+  });
+  document.getElementById('homeGpsBtn').addEventListener('click', function () {
+    status('📡 Location එක හොයනවා...');
+    withGps(function (pos) {
+      saveHome({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      homeSheet.classList.remove('open'); map.setView([home.lat, home.lng], 15);
+    }, function () { status('GPS ලැබුණේ නැහැ — "Map එකේ pin එකෙන් දාන්න" පාවිච්චි කරන්න'); });
+  });
+  homePinBtn.addEventListener('click', function () {
+    if (pendingMode === 'home' && pending) {
+      saveHome(pending.getLatLng()); clearPending(); homeSheet.classList.remove('open');
+    } else {
+      placePending(home ? [home.lat, home.lng] : map.getCenter(), 'home');
+      homePinBtn.textContent = '✅ මේ තැන save කරන්න';
+      status('Pin එක ගෙදරට ඇදලා "save කරන්න" ඔබන්න');
+    }
+  });
+  document.getElementById('homeClearBtn').addEventListener('click', function () {
+    home = null; lsDel('ali_home'); drawHome(); clearPending(); render(reports);
+    homeSheet.classList.remove('open'); status('ගෙදර location එක මැකුවා');
+  });
+  document.getElementById('homeCloseBtn').addEventListener('click', function () { clearPending(); homeSheet.classList.remove('open'); });
+
+  // ---------------- start ----------------
+  document.getElementById('refreshBtn').addEventListener('click', refresh);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  setInterval(function () { if (!document.hidden) refresh(); }, REFRESH_MS);
+  drawHome();
+  refresh();
+})();
+</script>
+</body>
+</html>
