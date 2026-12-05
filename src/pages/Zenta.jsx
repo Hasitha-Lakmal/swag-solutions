@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 
 // keep in step with the latest release on github.com/Hasitha-Lakmal/zenta-releases
-const ZENTA_VERSION = '1.0.6';
+const ZENTA_VERSION = '1.0.7';
 const DOWNLOAD_URL = `https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v${ZENTA_VERSION}/Zenta_${ZENTA_VERSION}_x64-setup.exe`;
 const GUIDE_URL = assetUrl('zenta/zenta-guide.pdf');
 
