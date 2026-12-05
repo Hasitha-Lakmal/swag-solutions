@@ -58,7 +58,10 @@
   .primary { background: #d32f2f; color: #fff; font-weight: 700; }
   .primary:disabled { background: #999; }
 
+  .ele-wrap { display: flex; flex-direction: column; align-items: center; transition: opacity .3s; }
   .ele-icon { font-size: 30px; line-height: 30px; text-align: center; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  .ele-time { margin-top: 1px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 8px; white-space: nowrap; }
+  .ele-time.new { background: #d32f2f; }
   .ele-icon.fresh { animation: pulse 1.2s infinite; }
   @keyframes pulse { 50% { transform: scale(1.25); } }
   .home-icon { font-size: 24px; line-height: 24px; text-align: center; }
@@ -137,7 +140,7 @@
   // Apps Script web app /exec link (the backend). Leave as-is to run in DEMO mode.
   var API_URL = 'https://script.google.com/macros/s/AKfycbwD0raOejAOsEuh_FSyWZWV1_fJ4nh7qhiVlrfmPnw7HcDceFRUq63-tfUgyy-UVkQS/exec';
   var HOME_CENTER = [7.8735, 80.6950];     // කණ්ඩලම — adjust if needed
-  var EXPIRE_MS = 3 * 3600 * 1000;
+  var EXPIRE_MS = 1.5 * 3600 * 1000;      // keep in sync with EXPIRE_H in Code.gs
   var FRESH_MS = 30 * 60 * 1000;
   var REFRESH_MS = 60 * 1000;
   var PATH_KM = 1.5, PATH_MS = 2 * 3600 * 1000; // link reports into a path
@@ -233,6 +236,12 @@
     if (m < 60) return 'මිනිත්තු ' + m + 'කට කලින්';
     return 'පැය ' + Math.floor(m / 60) + (m % 60 ? ' මි. ' + (m % 60) : '') + 'කට කලින්';
   }
+  function shortAgo(t) {
+    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 1) return 'දැන්';
+    if (m < 60) return 'මි. ' + m;
+    return 'පැ. ' + Math.floor(m / 60) + (m % 60 ? ' මි. ' + (m % 60) : '');
+  }
   function countLabel(n) { return n >= 10 ? '🐘🐘🐘 අලි රංචුවක්' : n > 1 ? '🐘🐘 අලි 2–5ක්' : '🐘 තනි අලියෙක්'; }
   function rad(d) { return d * Math.PI / 180; }
   function distKm(a, b) {
@@ -257,7 +266,13 @@
 
     reports.forEach(function (r) {
       var fresh = Date.now() - r.seen < FRESH_MS;
-      var icon = L.divIcon({ className: '', html: '<div class="ele-icon' + (fresh ? ' fresh' : '') + '">🐘</div>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      var age = Date.now() - r.seen;
+      // fresh (< 30 min) = full colour + pulse; then fades from 0.9 down to 0.35 as it nears expiry
+      var op = fresh ? 1 : Math.max(0.35, 0.9 - 0.55 * (age - FRESH_MS) / (EXPIRE_MS - FRESH_MS));
+      var icon = L.divIcon({ className: '',
+        html: '<div class="ele-wrap" style="opacity:' + op.toFixed(2) + '"><div class="ele-icon' + (fresh ? ' fresh' : '') + '">🐘</div>' +
+              '<div class="ele-time' + (fresh ? ' new' : '') + '">' + shortAgo(r.seen) + '</div></div>',
+        iconSize: [70, 50], iconAnchor: [35, 15] });
       var html = '<div class="popup"><b>' + countLabel(r.count) + '</b>' +
         (TYPES[r.type] ? '<div>' + TYPES[r.type] + '</div>' : '') +
         '<div class="meta">🕒 ' + ago(r.t) + (r.seen - r.t > 60000 ? ' · අන්තිමට දැක්කේ ' + ago(r.seen) : '') + '</div>' +
@@ -299,7 +314,7 @@
   function updateNear() {
     var el = document.getElementById('near');
     el.className = '';
-    if (!reports.length) { el.textContent = '✅ පසුගිය පැය 3ට අලි report නැහැ'; return; }
+    if (!reports.length) { el.textContent = '✅ පසුගිය පැය 1½ට අලි report නැහැ'; return; }
     if (!home) { el.textContent = 'Active report ' + reports.length + ' · 🏠 ගෙදර දාන්න'; return; }
     var best = Infinity;
     reports.forEach(function (r) { best = Math.min(best, distKm(home, r)); });
