@@ -18,12 +18,23 @@
 
 const CFG = {
   SHEET: 'Reports',
-  EXPIRE_H: 3,          // hours after last "seen" before a report disappears
+  EXPIRE_H: 1.5,        // hours after last "seen" before a report disappears (keep in sync with EXPIRE_MS in the app)
   SCAN: 500,            // only scan latest N rows
   RATE_SEC: 120,        // one new report per device per 2 minutes
   CACHE_SEC: 20,        // active list cache — keeps it fast with many users
-  BOUNDS: { latMin: 5.8, latMax: 10.0, lngMin: 79.4, lngMax: 82.0 }
+  BOUNDS: { latMin: 5.8, latMax: 10.0, lngMin: 79.4, lngMax: 82.0 },
+  // Geofence: reports only allowed within RADIUS_KM of the village centre
+  CENTER: { lat: 7.8735, lng: 80.6950 },   // කණ්ඩලම — same as HOME_CENTER in the app
+  RADIUS_KM: 10
 };
+
+function distKm_(lat1, lng1, lat2, lng2) {
+  const r = Math.PI / 180;
+  const dLat = (lat2 - lat1) * r, dLng = (lng2 - lng1) * r;
+  const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
 
 const COLS = ['ID', 'Time', 'LastSeen', 'Lat', 'Lng', 'Accuracy', 'Count', 'Type',
               'Note', 'Name', 'Device', 'Status', 'Confirms', 'TgMsgId', 'ClosedBy'];
@@ -174,6 +185,9 @@ function submitReport(r) {
   const B = CFG.BOUNDS;
   if (!isFinite(lat) || !isFinite(lng) || lat < B.latMin || lat > B.latMax || lng < B.lngMin || lng > B.lngMax) {
     throw new Error('Location එක වැරදියි.');
+  }
+  if (distKm_(CFG.CENTER.lat, CFG.CENTER.lng, lat, lng) > CFG.RADIUS_KM) {
+    throw new Error('මේ සේවාව කණ්ඩලම ප්‍රදේශයට විතරයි (කි.මී. ' + CFG.RADIUS_KM + ' ඇතුළත). Pin එක ගම ඇතුළට දාන්න.');
   }
   const name = clean_(r.name, 40);
   if (!name) throw new Error('ඔයාගේ නම දාන්න.');
