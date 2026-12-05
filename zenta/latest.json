@@ -1,11 +1,11 @@
 {
-  "version": "1.0.7",
-  "notes": "Fixed assets: change the useful life or the value at the end of life.",
-  "pub_date": "2026-12-05T09:40:00Z",
+  "version": "1.0.8",
+  "notes": "Loans: weekly installments, and interest as one fixed amount.",
+  "pub_date": "2026-12-05T10:10:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGQ4bzJHVU5ndWNoMjl5MzVvSlNnN21kTjNkbkNRTUgyMkxnbVQrSld2YTkwcjdTTWd6aUJQSVBPSUVmemFxZ1V2NlpBRElZOTJjYmZLMWtrZUMrcGdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDYyODM4CWZpbGU6WmVudGFfMS4wLjdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC43CmNFRC80L3JyOGh1bmY3c1R3M1c4RHdwcDkrZkRrek43ODhzMDFqVGIvemlicktIeGtWY2VPb2hyQVphTFZxNDJOcko5bmh2Q243WHhZVk1HdXM3dUNRPT0K",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.7/Zenta_1.0.7_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFdjd2JRWVBLdHdudVZ3Vk84VEdRYzVOTzVYVXJLM0NhWUlJbkV3dExmQ2VNM09JYzQxOFViN2lET3B3bVNxZWF6OXZqeDV3SXdMTVIzNDBWTXJSTFE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDY0ODQ3CWZpbGU6WmVudGFfMS4wLjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC44CmUrMUZMaStTWTdYZU9UV25kN1EyK1AvTE5pN3gvdHl1OFVOZGhRT3hUNFJMNmtha1VYUEY3d2hNdDd1Z2dIQkFvbVhIMW94eE5BcmJrV0F0ZWRCQUN3PT0K",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.8/Zenta_1.0.8_x64-update.exe"
     }
   }
 }
