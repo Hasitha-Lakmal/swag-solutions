@@ -1,11 +1,11 @@
 {
-  "version": "1.0.8",
-  "notes": "Loans: weekly installments, and interest as one fixed amount.",
-  "pub_date": "2026-12-05T10:10:00Z",
+  "version": "1.0.9",
+  "notes": "Daily Entry redesigned (outlet first, money in / out / move, day summary); simple payslips; split salary payments; loan installments by cheque.",
+  "pub_date": "2026-12-07T06:31:37Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFdjd2JRWVBLdHdudVZ3Vk84VEdRYzVOTzVYVXJLM0NhWUlJbkV3dExmQ2VNM09JYzQxOFViN2lET3B3bVNxZWF6OXZqeDV3SXdMTVIzNDBWTXJSTFE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDY0ODQ3CWZpbGU6WmVudGFfMS4wLjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC44CmUrMUZMaStTWTdYZU9UV25kN1EyK1AvTE5pN3gvdHl1OFVOZGhRT3hUNFJMNmtha1VYUEY3d2hNdDd1Z2dIQkFvbVhIMW94eE5BcmJrV0F0ZWRCQUN3PT0K",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.8/Zenta_1.0.8_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFJKQi9pdXF5eGtqNlZnN28ycE1iVUVENEJ4VDRaYjBFeG9tQU5OaCtrVGM3Nm5saGxpYjY4QnZoVUZJem04OFVxR0VRZU1Pci9tSExtVDhHWFlJRGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjI0Njc2CWZpbGU6WmVudGFfMS4wLjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC45CnkrSHZ2eU9UeGtvVWVWdlZ3Nlczb2hselVKS1BXSlQzRTAwczBxSkZVQ0hkUUY5YmE0dE9aWW1XOC9HY0MwQWdYWFl6VmJwaFlEaWllek43S1dTMkFRPT0K",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.9/Zenta_1.0.9_x64-update.exe"
     }
   }
 }
