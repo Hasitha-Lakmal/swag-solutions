@@ -1,11 +1,11 @@
 {
-  "version": "1.0.10",
-  "notes": "Staff loan history with running balance; choose the date a cheque bounced.",
-  "pub_date": "2026-12-07T18:12:15Z",
+  "version": "1.0.11",
+  "notes": "Set-off with a printable note; returned cheque charges; bill history shows returned cheques; split bills (part paid, rest on credit).",
+  "pub_date": "2026-12-10T16:02:23Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFpIellZVGcyUDEzMDlEcFdKU2tHZkluVnJIWnZVYlBuRjd1UzNMOGRhTjY3czdDUEp4RUJ0Q1NMSGF1aWZUSGpVeFFuWDdNNEFTYzZzZ1I5bmw3WmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjY3MDYxCWZpbGU6WmVudGFfMS4wLjEwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTAKRWc5YVN6aWptRGNuamt6NnBRNDBHUzlkNWVIWS9FWGtLKzJ6eXI5cHdxRTFlR3V1dEdhbGsxTjczcGg3RWFlSUNXNTgvNG91OEkvSTN0ZEUxbG9RRFE9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.10/Zenta_1.0.10_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFIwWWo4VFZPbGlHNEkwSWxrais0RTRGK2U3WDM1d1E0UW5CMldtMFVDb1FEblpHNDVJbHJrYVkyaXJyQW94L0hjUkpPK2ZWSjhjc0xoay9ldWhWeWdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTE4MzQzCWZpbGU6WmVudGFfMS4wLjExX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTEKbXNhMGh3RTlLSWhOWjRPb1hKSWNxVUF6NzIxWEdTeWh1Y2ZoV3JLb2dDdGQzRjdmTEU0SXJFL0thQ3RJbGVoQ3V2RmtBK2xwSVIvU1BYVzZCSmlZRFE9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.11/Zenta_1.0.11_x64-update.exe"
     }
   }
 }
