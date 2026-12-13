@@ -1,11 +1,11 @@
 {
-  "version": "1.0.13",
-  "notes": "Vehicles: fuel and repairs per vehicle, Reports → Vehicles; Cash purchase and Expense are separate in Daily Entry; print the day's entries; the summary names the supplier of a payment.",
-  "pub_date": "2026-12-13T05:46:08Z",
+  "version": "1.0.14",
+  "notes": "Print one Daily Entry as a cash payment voucher / receipt; day summary for all outlets; transfers show cash & bank first.",
+  "pub_date": "2026-12-13T10:42:56Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFZyQnVUY0RZZUdpSUsxcTIzMnk3djM1eVp3V29SR2s5NW8wR29TNjlZdEJaTU02bGYrN2VXVDZ6ZERKaGVGWXBWQUsyck8xVUQvZWozdWF0NHRIZEE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwNjIwCWZpbGU6WmVudGFfMS4wLjEzX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTMKV1Q1dGV3Y1FjL1pXQkU2MXlpbVhnQUxEVnkzNy9QV2xXcytaOTZaM3gzSVloVUE5VmRkdUJYRUhJUjl1emorVCtNVmoveEVoaVloWWdWY1dDTDBBQnc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.13/Zenta_1.0.13_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGZUSEpGU3VKa1JhMEpVTXhxYVhrTExRUlg3K212OHNYSjZaL09QMmtFbFRlMFpvRHdxRldvUUhQa1JRaXZlME9vYTVZcURGbEwxRWErbERIbzl1UXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTU4NDcwCWZpbGU6WmVudGFfMS4wLjE0X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTQKT0haVU1xTHJKd0VYdDR0NFVRMldTZEd5QnN2REh4MnhzZll6aEM2aEttRzZvVVU5L3FidDVRbkNSSmtVeWc1QmlyOTNGOWNzUDd6V3pUUVpLYUV2Qnc9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.14/Zenta_1.0.14_x64-update.exe"
     }
   }
 }
