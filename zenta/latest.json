@@ -1,11 +1,11 @@
 {
-  "version": "1.0.12",
-  "notes": "New dashboard with charts; purchase categories and split bills; credit days per bill; cash bills from the supplier window; Daily Entry summary print.",
-  "pub_date": "2026-12-12T13:30:43Z",
+  "version": "1.0.13",
+  "notes": "Vehicles: fuel and repairs per vehicle, Reports → Vehicles; Cash purchase and Expense are separate in Daily Entry; print the day's entries; the summary names the supplier of a payment.",
+  "pub_date": "2026-12-13T05:46:08Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFpnUkdHaWRZMlZsWS81MktQRDdocml5U04vK0l1ejFvR05ORkYwZ0NwNC9SUVdNT0wxWE4wRWNFRkttMHdmbjRHV3FSVDhVaHFNRFFTOFpEMlljdmdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDgyMTIzCWZpbGU6WmVudGFfMS4wLjEyX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTIKc0RCQ0EvaW53MVVDYjc0a1BVTXUwdWRVdVA4ZlNQcWhWNjZxQmVnbzhJQzlpam9NekpTRGJzcW5zRUlDQmYyYzZQY2VlTGRLOXAzRXZLRzVpZTFrQXc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.12/Zenta_1.0.12_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFZyQnVUY0RZZUdpSUsxcTIzMnk3djM1eVp3V29SR2s5NW8wR29TNjlZdEJaTU02bGYrN2VXVDZ6ZERKaGVGWXBWQUsyck8xVUQvZWozdWF0NHRIZEE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwNjIwCWZpbGU6WmVudGFfMS4wLjEzX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTMKV1Q1dGV3Y1FjL1pXQkU2MXlpbVhnQUxEVnkzNy9QV2xXcytaOTZaM3gzSVloVUE5VmRkdUJYRUhJUjl1emorVCtNVmoveEVoaVloWWdWY1dDTDBBQnc9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.13/Zenta_1.0.13_x64-update.exe"
     }
   }
 }
