@@ -76,7 +76,7 @@ const businessTools = [
     badge: 'Business',
     title: 'Mini Excel POS Tool',
     desc: 'A free lightweight POS utility. For a full sellable system, see GPoS.',
-    link: '/tools/excel-pos',
+    link: '/tools/excel-pos/',
   },
   {
     icon: Calculator,
@@ -84,7 +84,7 @@ const businessTools = [
     badge: 'Finance',
     title: 'Leasing Calculator',
     desc: 'Calculate installments, rates, and repayment plans quickly.',
-    link: '/tools/leasing-calculator',
+    link: '/tools/leasing-calculator/',
   },
   {
     icon: Printer,
@@ -92,7 +92,7 @@ const businessTools = [
     badge: 'Banking',
     title: 'Cheque Writer',
     desc: 'Format and print clean bank cheques from the browser.',
-    link: '/tools/cheque-writer',
+    link: '/tools/cheque-writer/',
   },
   {
     icon: Type,
@@ -100,7 +100,7 @@ const businessTools = [
     badge: 'Finance',
     title: 'Numbers to Words',
     desc: 'Convert amounts into written words for financial documents.',
-    link: '/tools/numbers-to-words',
+    link: '/tools/numbers-to-words/',
   },
 ];
 
@@ -111,7 +111,7 @@ const utilityTools = [
     badge: 'Hospitality',
     title: 'Lost & Found DB',
     desc: 'Track hotel lost-and-found items with a simple Excel workflow.',
-    link: '/tools/lost-and-found',
+    link: '/tools/lost-and-found/',
   },
   {
     icon: Utensils,
@@ -119,7 +119,7 @@ const utilityTools = [
     badge: 'Restaurant',
     title: 'Resto Restaurant POS',
     desc: 'Restaurant billing, menu management, reports, and Excel import/export.',
-    link: '/tools/resto',
+    link: '/tools/resto/',
   },
   {
     icon: QrCode,
@@ -127,7 +127,7 @@ const utilityTools = [
     badge: 'Utility',
     title: 'QR Code Generator',
     desc: 'Create clean QR codes for links, text, and contact details.',
-    link: '/tools/qr-generator',
+    link: '/tools/qr-generator/',
   },
   {
     icon: ImageIcon,
@@ -135,7 +135,7 @@ const utilityTools = [
     badge: 'Media',
     title: 'Image Compressor',
     desc: 'Reduce image file sizes while keeping visible quality.',
-    link: '/tools/image-compressor',
+    link: '/tools/image-compressor/',
   },
   {
     icon: FileText,
@@ -143,7 +143,7 @@ const utilityTools = [
     badge: 'Documents',
     title: 'PDF Tools',
     desc: 'Merge, split, and work with PDF files in the browser.',
-    link: '/tools/pdf-tools',
+    link: '/tools/pdf-tools/',
   },
 ];
 
@@ -669,7 +669,7 @@ export default function Home() {
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    to="/gpos"
+                    to="/gpos/"
                     className="btn-3d-emerald btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold text-white"
                   >
                     View GPoS page
@@ -802,7 +802,7 @@ export default function Home() {
 
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Link
-                    to="/zenta"
+                    to="/zenta/"
                     className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white"
                   >
                     View Zenta page
@@ -893,7 +893,7 @@ export default function Home() {
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
                 <Link
-                  to="/wedding"
+                  to="/wedding/"
                   className="btn-3d-blue btn-shine inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white"
                 >
                   Open Interactive Sample
@@ -1161,7 +1161,7 @@ export default function Home() {
                       <MessageCircle size={18} />
                     </a>
                     <Link
-                      to="/gpos"
+                      to="/gpos/"
                       className="sea-glass inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold text-[#0f2540] hover:text-blue-700"
                     >
                       See GPoS Pro

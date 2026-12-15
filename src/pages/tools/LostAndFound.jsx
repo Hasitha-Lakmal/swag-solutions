@@ -23,11 +23,14 @@ const emptyForm = {
   notes: '',
 };
 
+// localStorage does not exist while the page is prerendered at build time.
+const readSaved = (key) => (typeof localStorage === 'undefined' ? null : localStorage.getItem(key));
+
 export default function LostAndFound({ onBack }) {
   // Page title/meta come from src/seo/routeMeta.js (RouteSEO in Layout).
 
   const [records, setRecords] = useState(() => {
-    const saved = localStorage.getItem('lostFoundData');
+    const saved = readSaved('lostFoundData');
     return saved ? JSON.parse(saved) : [];
   });
   const [form, setForm] = useState(emptyForm);
@@ -36,8 +39,8 @@ export default function LostAndFound({ onBack }) {
   const [filterStatus, setFilterStatus] = useState('All');
   const [editId, setEditId] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [hotelName, setHotelName] = useState(() => localStorage.getItem('lostFoundHotel') || '');
-  const [editingHotel, setEditingHotel] = useState(() => !localStorage.getItem('lostFoundHotel'));
+  const [hotelName, setHotelName] = useState(() => readSaved('lostFoundHotel') || '');
+  const [editingHotel, setEditingHotel] = useState(() => !readSaved('lostFoundHotel'));
   const [hotelInput, setHotelInput] = useState('');
 
   const saveRecords = (recs) => {

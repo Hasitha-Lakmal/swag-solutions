@@ -489,7 +489,7 @@ export default function TimelineVisualizer() {
     tRef.current = t;
   }, [t]);
 
-  const dprRef = useRef(Math.min(window.devicePixelRatio || 1, 2));
+  const dprRef = useRef(Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2));
 
   /* ── step 1 handlers ── */
 

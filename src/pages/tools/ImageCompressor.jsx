@@ -95,7 +95,7 @@ export default function ImageCompressor() {
 
   // inject styles
   useState(() => {
-    if (!document.getElementById("ic-styles")) {
+    if (typeof document !== "undefined" && !document.getElementById("ic-styles")) {
       const s = document.createElement("style");
       s.id = "ic-styles"; s.textContent = STYLE;
       document.head.appendChild(s);

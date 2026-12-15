@@ -41,7 +41,7 @@ const ExcelPOS = ({ onBack }) => {
     };
 
     const [data, setData] = useState(() => {
-        const saved = localStorage.getItem('posData');
+        const saved = typeof localStorage === 'undefined' ? null : localStorage.getItem('posData');
         if (!saved) return defaultData;
 
         try {
@@ -726,7 +726,7 @@ const ExcelPOS = ({ onBack }) => {
                             ))}
                         </div>
                         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                            <a href="/gpos" style={{ ...styles.btn('success'), textDecoration: 'none', padding: '12px 16px' }}>
+                            <a href="/gpos/" style={{ ...styles.btn('success'), textDecoration: 'none', padding: '12px 16px' }}>
                                 Try GPoS Pro
                             </a>
                             <a

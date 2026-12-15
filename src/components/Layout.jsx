@@ -17,6 +17,7 @@ import {
 import { CONFIG } from '../config';
 import { assetUrl } from '../utils/assetUrl';
 import { RouteSEO } from './SEO';
+import { getRouteMeta } from '../seo/routeMeta';
 import PageLoader from './PageLoader';
 import { ScrollProgressBar } from './InteractiveUI';
 import { SkyMoodProvider } from '../context/SkyMoodContext';
@@ -40,6 +41,51 @@ function NavLink({ to, href, children, className, onClick, onMouseEnter }) {
     <Link to={to} className={className} onClick={onClick} onMouseEnter={onMouseEnter}>
       {children}
     </Link>
+  );
+}
+
+// A short, plain-text description under each free tool. The tools themselves
+// are mostly buttons and inputs, so without this Google sees very little text
+// on the page and can report it as a "Soft 404".
+function ToolAbout({ path }) {
+  const meta = getRouteMeta(path);
+  if (!meta) return null;
+  const name = meta.title.split(' | ')[0];
+  const whatsapp = `https://wa.me/${CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
+    `Hi, I want to customize the ${name.split(' – ')[0]} tool for my business.`,
+  )}`;
+  return (
+    <section className="border-t border-slate-200 bg-white px-6 py-12 text-slate-700">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">About this free tool: {name}</h2>
+        <p className="mt-3 leading-7">{meta.description}</p>
+        <ul className="mt-5 grid gap-2 text-sm leading-6">
+          <li>• Free to use. It runs inside your browser, with no tracking and no data storage.</li>
+          <li>• Made by Swag Solutions, a software company in Dambulla, Sri Lanka.</li>
+          <li>
+            • Need it changed for your business workflow, reports, branding, or Sinhala/English documents? We can
+            turn it into a tailored system.
+          </li>
+          {(path === '/tools/excel-pos' || path === '/tools/resto') && (
+            <li>
+              • For a complete POS with setup, support, inventory and reports, see{' '}
+              <Link to="/gpos/" className="font-semibold text-blue-700 hover:underline">
+                GPoS
+              </Link>
+              .
+            </li>
+          )}
+        </ul>
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-500"
+        >
+          Ask on WhatsApp
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -116,13 +162,15 @@ function LayoutShell() {
   const isProductsOpen = productsOpenKey === routeKey;
   const setIsProductsOpen = (open) => setProductsOpenKey(open ? routeKey : null);
 
-  const isHome = location.pathname === '/';
-  const isGpos = location.pathname === '/gpos';
-  const isZenta = location.pathname === '/zenta';
-  const isWeddingMain = location.pathname === '/wedding';
+  // GitHub Pages serves pages at /gpos/ (with a slash), so compare without it.
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const isHome = path === '/';
+  const isGpos = path === '/gpos';
+  const isZenta = path === '/zenta';
+  const isWeddingMain = path === '/wedding';
   const isProductRoute = isGpos || isZenta;
   const isSeamlessHeroRoute = isHome || isGpos || isZenta || isWeddingMain;
-  const isAppRoute = location.pathname === '/tools/resto';
+  const isAppRoute = path === '/tools/resto';
   const isToolPage = location.pathname.startsWith('/tools');
   const isWeddingPage = location.pathname.startsWith('/wedding');
   const whatsappMessage = encodeURIComponent('Hi, I want to know more about Swag Solutions.');
@@ -395,7 +443,7 @@ function LayoutShell() {
                       }`}
                     >
                       <Link
-                        to="/gpos"
+                        to="/gpos/"
                         onClick={() => setIsProductsOpen(false)}
                         className={`group flex items-start gap-3 rounded-xl p-3 transition-all ${
                           isGpos
@@ -430,7 +478,7 @@ function LayoutShell() {
                       </Link>
 
                       <Link
-                        to="/zenta"
+                        to="/zenta/"
                         onClick={() => setIsProductsOpen(false)}
                         className={`group mt-1 flex items-start gap-3 rounded-xl p-3 transition-all ${
                           isZenta
@@ -566,7 +614,7 @@ function LayoutShell() {
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     <Link
-                      to="/gpos"
+                      to="/gpos/"
                       onClick={() => setIsMenuOpen(false)}
                       className={`flex items-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-colors ${
                         isGpos
@@ -582,7 +630,7 @@ function LayoutShell() {
                       GPoS POS
                     </Link>
                     <Link
-                      to="/zenta"
+                      to="/zenta/"
                       onClick={() => setIsMenuOpen(false)}
                       className={`flex items-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-colors ${
                         isZenta
@@ -640,6 +688,7 @@ function LayoutShell() {
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
+        {isToolPage && <ToolAbout path={path} />}
       </main>
 
       {/* Floating Tactile 3D WhatsApp Pill */}
@@ -677,10 +726,10 @@ function LayoutShell() {
                 <Link to="/" className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 transition-colors hover:border-slate-700 hover:text-white">
                   Home Page
                 </Link>
-                <Link to="/gpos" className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 text-emerald-500 transition-colors hover:border-slate-700 hover:text-emerald-400">
+                <Link to="/gpos/" className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 text-emerald-500 transition-colors hover:border-slate-700 hover:text-emerald-400">
                   GPoS System
                 </Link>
-                <Link to="/wedding" className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 text-rose-500 transition-colors hover:border-slate-700 hover:text-rose-400">
+                <Link to="/wedding/" className="rounded-lg border border-slate-800 bg-slate-900 px-4 py-2 text-rose-500 transition-colors hover:border-slate-700 hover:text-rose-400">
                   Wedding Cards
                 </Link>
                 <a href={`https://wa.me/${CONFIG.contact.whatsappNumber}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-blue-600 px-4 py-2 text-white shadow-md shadow-blue-500/10 transition-colors hover:bg-blue-500">

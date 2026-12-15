@@ -4,7 +4,7 @@ import { isCardsSite, cardsPrefix } from "../../utils/site";
 
 export default function WeddingTemplateSwitcher({ active }) {
   const location = useLocation();
-  const selectTo = { pathname: isCardsSite ? "/" : cardsPrefix };
+  const selectTo = { pathname: isCardsSite ? "/" : `${cardsPrefix}/` };
   const accent = active === "classic" ? "#2a4a1e" : "#0e2444";
 
   return (
@@ -27,7 +27,7 @@ export default function WeddingTemplateSwitcher({ active }) {
           return (
             <Link
               key={name}
-              to={{ pathname: `${cardsPrefix}/${name}`, search: location.search }}
+              to={{ pathname: `${cardsPrefix}/${name}${isCardsSite ? '' : '/'}`, search: location.search }}
               style={{
                 padding: "8px 20px", borderRadius: 999, fontSize: 13, fontWeight: 700,
                 fontFamily: "'Jost',sans-serif", letterSpacing: ".04em", textDecoration: "none",
