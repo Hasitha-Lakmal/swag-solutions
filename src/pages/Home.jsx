@@ -8,6 +8,7 @@ import PieceAssemblySection from '../components/PieceAssemblySection';
 import { CoastalWaveDivider } from '../components/CoastalDecor';
 import { Reveal, SpotlightCard } from '../components/InteractiveUI';
 import { useSkyMood } from '../context/useSkyMood';
+import { localPageLinks } from './local/localPages';
 import KandyanPeraheraStrip from './wedding/KandyanPeraheraStrip';
 import {
   ArrowRight,
@@ -1206,6 +1207,17 @@ export default function Home() {
                 software, and browser tools for businesses across Dambulla, Matale, Sigiriya, Galewela,
                 Habarana, Kandy, and islandwide. The goal is not to make a system look complicated —
                 the goal is to make your business easier to run and grow.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                In Dambulla?{' '}
+                {localPageLinks.map((link, i) => (
+                  <React.Fragment key={link.to}>
+                    {i > 0 && ' · '}
+                    <Link to={link.to} className="font-semibold text-blue-700 underline-offset-4 hover:underline">
+                      {link.label}
+                    </Link>
+                  </React.Fragment>
+                ))}
               </p>
               <div className="mt-7 grid gap-3">
                 {aboutPoints.map((point) => (

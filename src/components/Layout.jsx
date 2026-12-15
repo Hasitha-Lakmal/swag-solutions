@@ -21,6 +21,7 @@ import PageLoader from './PageLoader';
 import { ScrollProgressBar } from './InteractiveUI';
 import { SkyMoodProvider } from '../context/SkyMoodContext';
 import { useSkyMood } from '../context/useSkyMood';
+import { localPageLinks } from '../pages/local/localPages';
 
 function NavLink({ to, href, children, className, onClick, onMouseEnter }) {
   if (href) {
@@ -120,8 +121,9 @@ function LayoutShell() {
   const isGpos = location.pathname === '/gpos';
   const isZenta = location.pathname === '/zenta';
   const isWeddingMain = location.pathname === '/wedding';
+  const isLocalPage = localPageLinks.some((link) => link.to === location.pathname.replace(/\/+$/, ''));
   const isProductRoute = isGpos || isZenta;
-  const isSeamlessHeroRoute = isHome || isGpos || isZenta || isWeddingMain;
+  const isSeamlessHeroRoute = isHome || isGpos || isZenta || isWeddingMain || isLocalPage;
   const isAppRoute = location.pathname === '/tools/resto';
   const isToolPage = location.pathname.startsWith('/tools');
   const isWeddingPage = location.pathname.startsWith('/wedding');
@@ -765,6 +767,17 @@ function LayoutShell() {
                     </a>
                   </div>
                 </div>
+
+                <nav
+                  aria-label="Swag Solutions in Dambulla"
+                  className="mb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-400 md:justify-start"
+                >
+                  {localPageLinks.map((link) => (
+                    <Link key={link.to} to={link.to} className="transition-colors duration-300 hover:text-[#c9a84c]">
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
 
                 <div className="flex flex-col items-center justify-between gap-2 border-t border-slate-900/60 pt-6 text-[11px] font-light tracking-wide text-slate-600 sm:flex-row">
                   <span>&copy; {new Date().getFullYear()} Swag Solutions · Dambulla, Sri Lanka. All rights reserved.</span>

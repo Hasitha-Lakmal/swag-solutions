@@ -28,6 +28,27 @@ export const routeMeta = {
     priority: '0.9',
     changefreq: 'monthly',
   },
+  '/software-company-dambulla': {
+    title: 'Software Company in Dambulla, Sri Lanka – Websites, POS & Custom Software | Swag Solutions',
+    description:
+      'Swag Solutions is a software company in Dambulla, Sri Lanka. We build business websites, custom software, GPoS POS, Zenta accounting and payroll software, and give IT support to businesses in Dambulla, Matale and Sigiriya.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+  '/pos-system-dambulla': {
+    title: 'POS System in Dambulla – GPoS Billing, Stock & Profit Reports | Swag Solutions',
+    description:
+      'Looking for a POS system in Dambulla? GPoS by Swag Solutions is a web-based POS for billing, GRN, stock and profit reports, set up for shops, groceries, pharmacies and hardware stores in Dambulla, Matale and Sigiriya.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+  '/wedding-cards-dambulla': {
+    title: 'Wedding Cards in Dambulla – Sinhala Digital Wedding Invitations | Swag Solutions',
+    description:
+      'Digital wedding cards from Swag Solutions in Dambulla: Sinhala wedding invitation webpages with personal guest links, live countdown, venue map, RSVP and a Magul Parakkuwa game. Share one link on WhatsApp.',
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
   '/wedding': {
     title: 'Sinhala Digital Wedding Invitations & Magul Parakkuwa Game | Swag Solutions Sri Lanka',
     description:
