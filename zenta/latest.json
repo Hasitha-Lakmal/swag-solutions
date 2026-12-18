@@ -1,11 +1,11 @@
 {
-  "version": "1.0.14",
-  "notes": "Print one Daily Entry as a cash payment voucher / receipt; day summary for all outlets; transfers show cash & bank first.",
-  "pub_date": "2026-12-13T10:42:56Z",
+  "version": "1.0.15",
+  "notes": "New report: Supplier Bills – bills with their payments, bills only or payments only.",
+  "pub_date": "2026-12-18T05:53:19Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGZUSEpGU3VKa1JhMEpVTXhxYVhrTExRUlg3K212OHNYSjZaL09QMmtFbFRlMFpvRHdxRldvUUhQa1JRaXZlME9vYTVZcURGbEwxRWErbERIbzl1UXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTU4NDcwCWZpbGU6WmVudGFfMS4wLjE0X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTQKT0haVU1xTHJKd0VYdDR0NFVRMldTZEd5QnN2REh4MnhzZll6aEM2aEttRzZvVVU5L3FidDVRbkNSSmtVeWc1QmlyOTNGOWNzUDd6V3pUUVpLYUV2Qnc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.14/Zenta_1.0.14_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGE2TFpXRkoxUElCeEluNjlpdWZ3RnBST0hYM0xOUHg1aG4zWng3dnFvNUo4WWNLYjFoVDJuL0FSOTBlZUpBbnFsVVlSMWY1OThiNTdzeEJIM2JxaXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTczMTQ5CWZpbGU6WmVudGFfMS4wLjE1X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTUKa3R0bGdvNUtsYzBnSUxtbHE4SzBzV0RQSjMvNlJ1U05aKzZTMG4rWndLdG83MTRpbjZDMG9uVm9sbFBxdjRjaG90QlAwMUR2Y25hRHNxQ1VNeEROQWc9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.15/Zenta_1.0.15_x64-update.exe"
     }
   }
 }
