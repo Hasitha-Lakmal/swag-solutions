@@ -1,11 +1,11 @@
 {
-  "version": "1.0.15",
-  "notes": "New report: Supplier Bills – bills with their payments, bills only or payments only.",
-  "pub_date": "2026-12-18T05:53:19Z",
+  "version": "1.0.16",
+  "notes": "Cheque printing on the leaf with a layout per bank; Recurring: choose the cash / bank and a ref when posting.",
+  "pub_date": "2026-12-18T11:18:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGE2TFpXRkoxUElCeEluNjlpdWZ3RnBST0hYM0xOUHg1aG4zWng3dnFvNUo4WWNLYjFoVDJuL0FSOTBlZUpBbnFsVVlSMWY1OThiNTdzeEJIM2JxaXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTczMTQ5CWZpbGU6WmVudGFfMS4wLjE1X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTUKa3R0bGdvNUtsYzBnSUxtbHE4SzBzV0RQSjMvNlJ1U05aKzZTMG4rWndLdG83MTRpbjZDMG9uVm9sbFBxdjRjaG90QlAwMUR2Y25hRHNxQ1VNeEROQWc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.15/Zenta_1.0.15_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFlGcFBSeVRra0NJdnJBZmQ2OXVFaDNOdTJEamhWbkJla3VGNmI4V0FQZVpiNzJoMjcyRHhzYUp5RGNPdmQvMlhSSjN4L0VuZ0ZoY2RvazkyN2NKalFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTkyNjI3CWZpbGU6WmVudGFfMS4wLjE2X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTYKN05oVURNRnVRejI5Qzh6V0kxTm9Lb3NRYzVwS3ZFTWlVS1JhaGU2Ym9lNVNnTEpteHpMSngwQVRBNStyVGRHUDQ0bGZ4MzQ5UndHM0FzekxHSjh5QUE9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.16/Zenta_1.0.16_x64-update.exe"
     }
   }
 }
