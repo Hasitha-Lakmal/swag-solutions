@@ -1,11 +1,11 @@
 {
-  "version": "1.0.17",
-  "notes": "Backups: keep a second copy off this PC (pen drive / Google Drive / OneDrive folder); smaller installer.",
-  "pub_date": "2026-12-18T16:44:27Z",
+  "version": "1.0.18",
+  "notes": "Customer Bills report; slips on A5 or an 80 / 58 mm receipt roll; customer payment reminders by WhatsApp or SMS.",
+  "pub_date": "2026-12-18T18:12:54Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFhvdkIyUEF0TEljaTBhOXJVM0E2K0gzSXNENmxYWHczRFZrZDZuYXppb0Z2NG5vK0IvZUJjK3RUdnoza3pvT1BBdC9aZCtXUXBYQSsxN2JISjVyQkFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjEyMTQwCWZpbGU6WmVudGFfMS4wLjE3X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTcKTWw0bzVtdDFBNjhxV1dicVY4aUNMWlRTRW1xUnQrcFpVM2x1bW1QcXkvY21hQVFUNTZ2LzExNXJVeEVvNFlhRVk2YnJ4cUcxeFhJWS9ZNFYvVkpXQnc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.17/Zenta_1.0.17_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGJ2NmtpaXMvcU1zQVpVc2hKZ3lVak1MV3gzQnF1N29oUndFeFpnWHpBcHhGSyt3ZGZGNFcvYVNpNlZseHNVS2JXYVpMMVlOVytpWTdCczBHZHdCSGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjE3NDc3CWZpbGU6WmVudGFfMS4wLjE4X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTgKUGpkMnVJM2pkd0loa3I0WVhnTGl0RWdGOW1tajM1NUdJZW1ueXBka0RJY3ZlNmFRMWF3dDhUZEljMGNPWEYxSXo5cjU0WE45UDFBRmJiSGt3YkZLQWc9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.18/Zenta_1.0.18_x64-update.exe"
     }
   }
 }
