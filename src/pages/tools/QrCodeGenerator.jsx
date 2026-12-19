@@ -333,6 +333,63 @@ export default function QRGenerator() {
             </div>
           </div>
 
+          {/* Guide: real text content so the page is useful without the tool too */}
+          <div className="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 text-slate-600 leading-relaxed space-y-8">
+            <section>
+              <h2 className="text-xl font-bold text-slate-900 mb-3">How to make a QR code</h2>
+              <ol className="list-decimal pl-5 space-y-1.5">
+                <li>Pick what the code should hold: a website link, plain text, an email, a phone number or Wi-Fi details.</li>
+                <li>Type the details in the box above. The QR code updates as you type.</li>
+                <li>Choose the size, the error correction level and the colours you want.</li>
+                <li>Press Download PNG or Download SVG and use the file on your poster, menu, card or website.</li>
+              </ol>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-bold text-slate-900 mb-3">What you can put in a QR code</h2>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li><strong className="text-slate-800">Website link:</strong> opens your website, online menu, price list or social media page.</li>
+                <li><strong className="text-slate-800">Text:</strong> shows a short message, a product code or a note on the phone screen.</li>
+                <li><strong className="text-slate-800">Email:</strong> opens a new email to your address, with a subject if you add one.</li>
+                <li><strong className="text-slate-800">Phone:</strong> lets customers call your shop with one tap.</li>
+                <li><strong className="text-slate-800">Wi-Fi:</strong> lets guests join your Wi-Fi without typing the password, useful for hotels, cafés and offices.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-bold text-slate-900 mb-3">Tips for a QR code that scans well</h2>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>Keep strong contrast: a dark code on a light background scans best.</li>
+                <li>Print it at least 2 cm × 2 cm, and bigger if people will scan it from far away.</li>
+                <li>Use higher error correction (Q or H) if the code may get dirty, folded or partly covered.</li>
+                <li>Use SVG for printing, because it stays sharp at any size. PNG is fine for screens and social media.</li>
+                <li>Always test the code with your own phone camera before you print many copies.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-bold text-slate-900 mb-3">Common questions</h2>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-semibold text-slate-800">Is this QR code generator free?</h3>
+                  <p>Yes. You can make and download as many QR codes as you like, with no signup.</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-slate-800">Do the QR codes expire?</h3>
+                  <p>No. The code stores your details directly, so it keeps working as long as the link or details inside it are still correct.</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-slate-800">How do people scan it?</h3>
+                  <p>Most phones scan QR codes with the normal camera app. Point the camera at the code and tap the link that appears.</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-slate-800">Are my details saved anywhere?</h3>
+                  <p>No. The QR code is made inside your browser, and what you type is not sent to or stored by Swag Solutions.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
         </div>
       </div>
     </div>
