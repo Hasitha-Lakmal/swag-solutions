@@ -1,11 +1,11 @@
 {
-  "version": "1.0.18",
-  "notes": "Customer Bills report; slips on A5 or an 80 / 58 mm receipt roll; customer payment reminders by WhatsApp or SMS.",
-  "pub_date": "2026-12-18T18:12:54Z",
+  "version": "1.0.19",
+  "notes": "Zenta Plus: POS billing, stock (GRN with additional costs, transfers, batches – choose a batch with F8, sell the one that expires first), VAT, sales / stock / purchase reports, POS checks and a day summary. For everyone: Reports → Loans, menu search (Ctrl+K), take back a wrong assignment, cheque cancel.",
+  "pub_date": "2026-12-27T04:34:47Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGJ2NmtpaXMvcU1zQVpVc2hKZ3lVak1MV3gzQnF1N29oUndFeFpnWHpBcHhGSyt3ZGZGNFcvYVNpNlZseHNVS2JXYVpMMVlOVytpWTdCczBHZHdCSGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjE3NDc3CWZpbGU6WmVudGFfMS4wLjE4X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTgKUGpkMnVJM2pkd0loa3I0WVhnTGl0RWdGOW1tajM1NUdJZW1ueXBka0RJY3ZlNmFRMWF3dDhUZEljMGNPWEYxSXo5cjU0WE45UDFBRmJiSGt3YkZLQWc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.18/Zenta_1.0.18_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFlRRkp5a09aa0xZSndpVUhYWmdsL3JMMGtzWEZkWWpLSUVOa3Y5UnVlT0pkaGkyb3NXWlZ3T3JNQ1dOcFdrbFBXQkdqNGFmVStabFY3QXU5ZkxMQ3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzQ1Nzk1CWZpbGU6WmVudGFfMS4wLjE5X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTkKK015eTF4ekh1T1lnNVlQRlQ2cUYwZ3hFTjBsVXBSZ2tvelhmejR5WWlIZ0QweWRXZGFmQWF0bk04eXRidGNoTXU1TEZVRE1QRzNXWnFyWGR1Q0c2QVE9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.19/Zenta_1.0.19_x64-update.exe"
     }
   }
 }
