@@ -20,6 +20,15 @@ import {
   Mail,
   MessageCircle,
   MonitorSmartphone,
+  Package,
+  ReceiptText,
+  RotateCcw,
+  ScanBarcode,
+  Sparkles,
+  Tags,
+  Timer,
+  Warehouse,
+  Wrench,
   ShieldCheck,
   Users,
   WalletCards,
@@ -30,7 +39,7 @@ const ZENTA_VERSION = '1.0.20';
 const DOWNLOAD_URL = `https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v${ZENTA_VERSION}/Zenta_${ZENTA_VERSION}_x64-setup.exe`;
 const GUIDE_URL = assetUrl('zenta/zenta-guide.pdf');
 
-const contactMessage = encodeURIComponent('Hi, I want to know more about Zenta accounts system.');
+const contactMessage = encodeURIComponent('Hi, I want to know more about Zenta (Accounts / Plus).');
 const whatsappLink = `https://wa.me/${CONFIG.contact.whatsappNumber}?text=${contactMessage}`;
 
 const features = [
@@ -86,10 +95,90 @@ const features = [
   },
 ];
 
+// the two editions: one installer, the activation key decides which one runs
+const editions = [
+  {
+    name: 'Zenta Accounts',
+    tag: 'Books and payroll',
+    desc: 'For shops that bill with another system or by hand and want clean books.',
+    points: [
+      'Cash, bank, cheques and day close',
+      'Suppliers, customers, vouchers and statements',
+      'Invoices, quotations and orders',
+      'True profit, balance sheet and cash flow',
+      'HR, attendance and EPF / ETF payroll',
+      'Loans, fixed assets, several outlets',
+    ],
+  },
+  {
+    name: 'Zenta Plus',
+    tag: 'Accounts + POS + stock',
+    desc: 'Everything in Zenta Accounts, with POS billing, stock and stores in the same app. Every bill goes into the books by itself.',
+    points: [
+      'Fast POS billing with barcode and shortcuts',
+      'Stock by batch with expiry, GRN with costs',
+      'Several stores, transfers and requests',
+      'MRP, wholesale and customer prices',
+      'Credit customers, returns and cashier shifts',
+      'Sales, stock, purchase and POS check reports',
+    ],
+    plus: true,
+  },
+];
+
+const plusFeatures = [
+  {
+    icon: ScanBarcode,
+    title: 'Fast POS billing',
+    desc: 'Scan or search, keyboard shortcuts (F1 to F10), hold and recall bills, cash, card, bank, credit or split payment, cash drawer, and bills on 80 mm, 58 mm or A5 in English, Sinhala or both.',
+  },
+  {
+    icon: Tags,
+    title: 'MRP, discounts and prices',
+    desc: 'Bill at the MRP with the discount in % and rupees, wholesale and customer prices, bill discounts, and discount limits that need a manager above them.',
+  },
+  {
+    icon: Users,
+    title: 'Credit customers',
+    desc: 'Sell on credit with limits, take payments on old bills from the POS (F10), statements and WhatsApp / SMS reminders.',
+  },
+  {
+    icon: RotateCcw,
+    title: 'Returns and cancels',
+    desc: 'Goods come back at the cost they went out, money back the way it came, cancels with a reason, and any bill can be viewed or printed again.',
+  },
+  {
+    icon: Package,
+    title: 'Stock by batch',
+    desc: 'GRN with transport and other costs, FIFO batches, expiry dates with the first to expire sold first, stock counts, and sales before the GRN arrives.',
+  },
+  {
+    icon: Warehouse,
+    title: 'Stores and transfers',
+    desc: 'Several stores in each outlet, transfers with what was received, requests between stores and issues to departments.',
+  },
+  {
+    icon: Timer,
+    title: 'Cashier shifts',
+    desc: 'Opening float, cash in and out, X report and day summary with short or over, and a POS checks report of discounts, cancels and bills below cost.',
+  },
+  {
+    icon: Wrench,
+    title: 'Serials, warranty and repairs',
+    desc: 'Serial and IMEI numbers on bills, warranty claims and replacements, and repair jobs for service counters.',
+  },
+  {
+    icon: ReceiptText,
+    title: 'Start the same day',
+    desc: 'Bring your items, suppliers and customers in from Excel and start billing the same day.',
+  },
+];
+
 const suitable = [
   'Agro and hardware shops',
   'Wholesale and distributors',
-  'Grocery and retail',
+  'Grocery, retail and mini marts',
+  'Phone and electronics shops',
   'Pharmacies',
   'Service businesses',
   'Businesses with several outlets',
@@ -97,22 +186,22 @@ const suitable = [
 
 const steps = [
   'Download and install Zenta on the main PC',
-  'Use it free for 14 days with every feature',
+  'Use it free for 14 days with every Zenta Plus feature',
   'Send us the Machine ID shown in Settings',
-  'Enter the activation key we send you',
+  'Enter the activation key we send you (Accounts or Plus)',
   'Updates arrive inside the app automatically',
 ];
 
 const zentaSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Zenta Accounts',
+  name: 'Zenta',
   operatingSystem: 'Windows 10, Windows 11',
   applicationCategory: 'BusinessApplication',
   softwareVersion: ZENTA_VERSION,
   downloadUrl: DOWNLOAD_URL,
   description:
-    'Zenta by Swag Solutions (Dambulla, Sri Lanka) is a complete Windows accounting and EPF/ETF payroll system for shops in Dambulla, Matale, Central Province, and across Sri Lanka: cash and bank, cheques, suppliers, customers, invoices, true profit, loans, fixed assets and several outlets.',
+    'Zenta by Swag Solutions (Dambulla, Sri Lanka) is a complete Windows accounting, POS and stock system for shops in Dambulla, Matale, Central Province, and across Sri Lanka. Zenta Accounts: cash and bank, cheques, suppliers, customers, invoices, true profit, EPF/ETF payroll, loans, fixed assets and several outlets. Zenta Plus adds POS billing, stock by batch with expiry, stores and transfers.',
   publisher: {
     '@type': 'Organization',
     name: 'Swag Solutions',
@@ -125,9 +214,9 @@ export default function Zenta() {
   return (
     <div className="bg-[#e8eff7] text-[#0f2540]">
       <SEO
-        title="Zenta Accounts – Account Control System for Shops"
-        description="Zenta by Swag Solutions: cash, bank, cheques, suppliers, customers, invoices, true profit, HR and payroll with EPF/ETF, loans, fixed assets and several outlets in one Windows app. 14-day free trial."
-        keywords="zenta accounts, accounting software sri lanka, payroll software sri lanka, epf etf payroll, attendance system sri lanka, shop accounts system, cheque management software, supplier payment voucher, small business accounting sri lanka"
+        title="Zenta – Accounts, POS and Stock System for Shops"
+        description="Zenta by Swag Solutions: accounts, cheques, suppliers, customers, true profit and EPF/ETF payroll – and with Zenta Plus, POS billing, stock by batch and stores – in one Windows app. 14-day free trial."
+        keywords="zenta accounts, zenta plus, pos system sri lanka, pos billing software, inventory software sri lanka, stock management, mrp billing, accounting software sri lanka, payroll software sri lanka, epf etf payroll, attendance system sri lanka, shop accounts system, cheque management software, supplier payment voucher, small business accounting sri lanka"
       />
       <SchemaMarkup schema={zentaSchema} />
 
@@ -139,7 +228,7 @@ export default function Zenta() {
           <div>
             <div className="sea-glass animate-hero-enter mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
               <BookOpenCheck size={15} />
-              Zenta accounts system
+              Zenta Accounts · Zenta Plus
             </div>
             <h1
               className="animate-hero-enter text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl"
@@ -155,6 +244,7 @@ export default function Zenta() {
               style={{ animationDelay: '180ms' }}
             >
               Zenta keeps cash, bank, cheques, suppliers, customers, staff salaries and profit in one place.
+              Zenta Plus adds POS billing, stock and stores, so every bill goes straight into the books.
               Built by Swag Solutions in Dambulla with a real Sri Lankan shop, for businesses across
               Dambulla, Matale, and Sri Lanka that want to know exactly where every rupee is, every day.
             </p>
@@ -232,13 +322,99 @@ export default function Zenta() {
         </div>
       </section>
 
+      {/* ──────────────────── TWO EDITIONS ──────────────────── */}
+      <section className="bg-[#edf3fa] px-6 pt-22">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <div className="mb-10 max-w-3xl">
+              <span className="sea-glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+                Two editions
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                Just the books, or the whole shop.
+              </h2>
+              <p className="mt-4 text-slate-600">
+                One installer for both. The activation key decides the edition, so you can move from Accounts to Plus
+                later without installing again – your data stays as it is.
+              </p>
+            </div>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2">
+            {editions.map((ed, idx) => (
+              <Reveal key={ed.name} delay={idx * 80}>
+                <SpotlightCard
+                  tilt
+                  maxTilt={3}
+                  spotlightColor={ed.plus ? 'rgba(16, 185, 129, 0.14)' : 'rgba(37, 99, 235, 0.11)'}
+                  className={`sea-glass relative h-full rounded-3xl p-7 ${ed.plus ? 'ring-2 ring-emerald-400/60' : ''}`}
+                >
+                  {ed.plus && (
+                    <span className="absolute right-6 top-6 inline-flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                      <Sparkles size={12} /> New
+                    </span>
+                  )}
+                  <p className={`text-xs font-bold uppercase tracking-[0.18em] ${ed.plus ? 'text-emerald-700' : 'text-blue-700'}`}>{ed.tag}</p>
+                  <h3 className="mt-2 text-2xl font-extrabold text-[#0f2540]">{ed.name}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{ed.desc}</p>
+                  <ul className="mt-5 grid gap-2.5">
+                    {ed.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 text-sm font-semibold text-slate-700">
+                        <CheckCircle2 size={17} className={`mt-0.5 shrink-0 ${ed.plus ? 'text-emerald-600' : 'text-blue-600'}`} />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ──────────────────── ZENTA PLUS: POS AND STOCK ──────────────────── */}
+      <section className="bg-[#edf3fa] px-6 pt-22">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <div className="mb-12 max-w-3xl">
+              <span className="inline-flex rounded-full bg-emerald-50/90 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Zenta Plus
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
+                POS billing and stock, straight into the books.
+              </h2>
+            </div>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {plusFeatures.map((feature, idx) => {
+              const Icon = feature.icon;
+              return (
+                <Reveal key={feature.title} delay={(idx % 3) * 60}>
+                  <SpotlightCard
+                    tilt
+                    maxTilt={3.5}
+                    spotlightColor="rgba(16, 185, 129, 0.12)"
+                    className="sea-glass group h-full rounded-3xl p-6"
+                  >
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-700 transition-colors duration-300 group-hover:bg-emerald-600 group-hover:text-white">
+                      <Icon size={21} />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#0f2540]">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-600">{feature.desc}</p>
+                  </SpotlightCard>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* ──────────────────── FEATURES ──────────────────── */}
       <section className="bg-[#edf3fa] px-6 py-22">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <div className="mb-12 max-w-3xl">
               <span className="sea-glass inline-flex rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
-                Features
+                In both editions
               </span>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
                 Complete accounts, made simple for shop staff.

@@ -465,7 +465,7 @@ const homeSchema = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Zenta Accounting & Payroll Software',
+              name: 'Zenta Accounting, POS & Payroll Software',
               url: 'https://swagsolutions.lk/zenta/',
             },
           },
@@ -514,7 +514,7 @@ const homeSchema = {
           name: 'Can I try Zenta accounting and payroll software before buying?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Zenta Accounts for Windows 10 and 11 includes a 14-day free trial with all features, including daily cash and bank, cheque tracking, supplier and customer billing, EPF/ETF payroll, and automatic backups.',
+            text: 'Yes. Zenta for Windows 10 and 11 includes a 14-day free trial with every Zenta Plus feature, including daily cash and bank, cheque tracking, supplier and customer billing, POS billing and stock, EPF/ETF payroll, and automatic backups.',
           },
         },
       ],
@@ -772,7 +772,7 @@ export default function Home() {
               <div>
                 <div className="sea-glass mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
                   <ReceiptText size={14} />
-                  Zenta accounts system
+                  Zenta Accounts · Zenta Plus
                 </div>
                 <h2 className="text-3xl font-extrabold tracking-tight text-[#0f2540] md:text-5xl">
                   Every rupee of your shop,{' '}
@@ -783,7 +783,7 @@ export default function Home() {
                 <p className="mt-5 text-base leading-8 text-slate-600">
                   Zenta is our Windows accounting and payroll software. It keeps cash, bank,
                   cheques, suppliers, customers, staff salaries and profit in one place, across
-                  several PCs and outlets.
+                  several PCs and outlets. Zenta Plus adds POS billing, stock and stores.
                 </p>
 
                 <div className="sea-glass mt-6 flex items-center gap-4 rounded-3xl p-4">

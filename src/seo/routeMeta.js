@@ -22,9 +22,9 @@ export const routeMeta = {
     changefreq: 'monthly',
   },
   '/zenta': {
-    title: 'Zenta Accounts – Accounting & Payroll Software in Dambulla, Sri Lanka | Swag Solutions',
+    title: 'Zenta – Accounting, POS & Stock Software in Dambulla, Sri Lanka | Swag Solutions',
     description:
-      'Zenta Accounts by Swag Solutions (Dambulla, Sri Lanka): Windows accounting and EPF/ETF payroll software for shops. Manage cash, bank, cheques, suppliers, customers, invoices and true profit with a 14-day free trial.',
+      'Zenta by Swag Solutions (Dambulla, Sri Lanka): Windows accounting and EPF/ETF payroll software for shops, and Zenta Plus with POS billing, stock by batch and stores. Cash, bank, cheques, suppliers, customers and true profit, with a 14-day free trial.',
     priority: '0.9',
     changefreq: 'monthly',
   },
