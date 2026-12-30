@@ -1,11 +1,11 @@
 {
-  "version": "1.0.19",
-  "notes": "Zenta Plus: POS billing, stock (GRN with additional costs, transfers, batches – choose a batch with F8, sell the one that expires first), VAT, sales / stock / purchase reports, POS checks and a day summary. For everyone: Reports → Loans, menu search (Ctrl+K), take back a wrong assignment, cheque cancel.",
-  "pub_date": "2026-12-27T04:34:47Z",
+  "version": "1.0.20",
+  "notes": "Import items, suppliers and customers from Excel. POS: F10 receive payment on old credit bills, MRP | Discount | Price columns, item details strip, dark screen, view a bill without printing, neon search box. Items list shows MRP, discount, profit and wholesale. Suppliers & Customers: bills & payments and aging on the page, balances with pending cheques, statement shows the bills each payment paid.",
+  "pub_date": "2026-12-30T03:11:26Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFlRRkp5a09aa0xZSndpVUhYWmdsL3JMMGtzWEZkWWpLSUVOa3Y5UnVlT0pkaGkyb3NXWlZ3T3JNQ1dOcFdrbFBXQkdqNGFmVStabFY3QXU5ZkxMQ3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzQ1Nzk1CWZpbGU6WmVudGFfMS4wLjE5X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMTkKK015eTF4ekh1T1lnNVlQRlQ2cUYwZ3hFTjBsVXBSZ2tvelhmejR5WWlIZ0QweWRXZGFmQWF0bk04eXRidGNoTXU1TEZVRE1QRzNXWnFyWGR1Q0c2QVE9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.19/Zenta_1.0.19_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGE2NzA1MytvZVdLYmQ2aW53eHJQSzhvdHRNMHVHc0EwWXZUWEEvdG13SHlMYXZvYVhtU2ErR0xBMkxhZjY5bXlobE8xRHUxSXF1ZExIM0QzemRiZkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjAwMjIyCWZpbGU6WmVudGFfMS4wLjIwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMjAKeU8rV2tRaCtJNzEzVUxBS2lIaTRtbDA3bkJ5cTYzWnMvcEZDZDFJS3cvL2lRQzZsazlHY2E0c091aWVCYWZvQ2pLVmhtbENuTDZYUEoycHV3dlJ5QXc9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.20/Zenta_1.0.20_x64-update.exe"
     }
   }
 }
