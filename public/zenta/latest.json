@@ -1,11 +1,11 @@
 {
-  "version": "1.0.20",
-  "notes": "Import items, suppliers and customers from Excel. POS: F10 receive payment on old credit bills, MRP | Discount | Price columns, item details strip, dark screen, view a bill without printing, neon search box. Items list shows MRP, discount, profit and wholesale. Suppliers & Customers: bills & payments and aging on the page, balances with pending cheques, statement shows the bills each payment paid.",
-  "pub_date": "2026-12-30T03:11:26Z",
+  "version": "1.0.21",
+  "notes": "POS: In cart and Bill value now sit in the item strip, on its right; the row above is for the fast items.",
+  "pub_date": "2027-01-02T08:00:14Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aGE2NzA1MytvZVdLYmQ2aW53eHJQSzhvdHRNMHVHc0EwWXZUWEEvdG13SHlMYXZvYVhtU2ErR0xBMkxhZjY5bXlobE8xRHUxSXF1ZExIM0QzemRiZkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjAwMjIyCWZpbGU6WmVudGFfMS4wLjIwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMjAKeU8rV2tRaCtJNzEzVUxBS2lIaTRtbDA3bkJ5cTYzWnMvcEZDZDFJS3cvL2lRQzZsazlHY2E0c091aWVCYWZvQ2pLVmhtbENuTDZYUEoycHV3dlJ5QXc9PQo=",
-      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.20/Zenta_1.0.20_x64-update.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRT0hmRzBEdVJ0aFNXakJyc09ZenhpUHBZZHVObHYvOVpHLy9jSk1rcTZEVHJ4K2dycHdJYWNnZlEyVlFQRzFENklsSWtmeTQrZWtYcUhscjFBVDROQ2FmTmxuK0hEb2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODc2NDAxCWZpbGU6WmVudGFfMS4wLjIxX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMjEKSzBPTS9WUkN1Sit3aTVETHUxUU11V0UybU5pRGdxeWt2c1dFWmZnNTk2UEpYSHdDU3BQMEtXbmRXbmsrWXJJeDRiMjU3Z0hLM3dVeldHa1RON3lZQXc9PQo=",
+      "url": "https://github.com/Hasitha-Lakmal/zenta-releases/releases/download/v1.0.21/Zenta_1.0.21_x64-update.exe"
     }
   }
 }
